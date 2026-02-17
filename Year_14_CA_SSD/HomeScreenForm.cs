@@ -68,7 +68,8 @@ namespace Year_14_CA_SSD
                     string cmdText = $"SELECT CarUnavailabiltyTable.EndTime,CarUnavailabiltyTable.CarId, TestDriveTable.TestDriveId, TestDriveTable.CustomerId," +
                         $"TestDriveTable.EmployeeId FROM TestDriveTable " +
                         $"INNER JOIN CarUnavailabiltyTable ON TestDriveTable.CarUnavailabiltyId = CarUnavailabiltyTable.CarUnavailabiltyId " +
-                        $"WHERE TestDriveTable.HasBeenReturned = 'FALSE' AND CarUnavailabiltyTable.EndTime <= '{DateTime.Now.AddMinutes(-5).ToString("yyyy-MM-dd HH:mm:ss")}'";
+                        $"WHERE TestDriveTable.HasBeenReturned = 'FALSE' AND CarUnavailabiltyTable.EndTime <= '{DateTime.Now.AddMinutes(-5).ToString("yyyy-MM-dd HH:mm:ss")}' " +
+                        $"AND TestDriveTable.IsCanceled = 'FALSE'";
                     SqlCommand cmd = new SqlCommand(cmdText, conn);
 
                     SqlDataReader reader = cmd.ExecuteReader();

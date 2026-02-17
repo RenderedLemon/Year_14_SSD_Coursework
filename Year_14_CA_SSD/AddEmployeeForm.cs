@@ -48,7 +48,7 @@ namespace Year_14_CA_SSD
         void Setup_Edit()
         {
             Title_Label.Text = "Edit Employee";
-            Add_Employee_Button.Text = "Edit Employee";
+            Add_Employee_Button.Text = "Apply Changes";
         }
         string Get_Employee_Password() //specifically is unsafe
         {

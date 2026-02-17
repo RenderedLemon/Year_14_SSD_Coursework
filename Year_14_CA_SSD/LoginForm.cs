@@ -63,7 +63,7 @@ namespace Year_14_CA_SSD
                 try
                 {
                     conn.Open();
-                    string query = $"SELECT Password FROM EmployeeTable WHERE Username ='{Username_TextBox.Text}'";
+                    string query = $"SELECT Password FROM EmployeeTable WHERE Username ='{Username_TextBox.Text}' AND Archived = 'False'";
                     SqlCommand cmd = new SqlCommand(query, conn);
 
                     SqlDataReader reader = cmd.ExecuteReader();

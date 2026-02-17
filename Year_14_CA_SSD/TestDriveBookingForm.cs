@@ -71,7 +71,7 @@ namespace Year_14_CA_SSD
         void Setup_Edit_Mode()
         {
             Title_Label.Text = "Edit a Test Drive";
-            Book_Test_Drive_Button.Text = "Edit Test Drive";
+            Book_Test_Drive_Button.Text = "Apply Changes";
             Previous_Customer_CheckBox.Visible = false;
             Subtotal_Label.Visible = false;
             Total_Label.Visible = false;
@@ -759,7 +759,7 @@ namespace Year_14_CA_SSD
                 {
                     MessageBox.Show("Customer is unavailable for selected time");
                 }
-                string[] values = { startTime.ToString(), endTime.ToString() };
+                string[] values = { startTime.ToString("yyyy-MM-dd HH:mm:ss"), endTime.ToString("yyyy-MM-dd HH:mm:ss") };
                 string[] columns = { "StartTime", "EndTime" };
                 if (!SQL_Operation.UpdateEntryVariables(carUnavailabiltyId, "CarUnavailabiltyId",columns,values,"CarUnavailabiltyTable"))
                 {

@@ -420,7 +420,8 @@ namespace Year_14_CA_SSD
 
         private void Edit_Button_Click(object sender, EventArgs e)
         {
-            if(Test_Drives_ListView.SelectedItems.Count != 1)
+            Reset_Labels();
+            if (Test_Drives_ListView.SelectedItems.Count != 1)
             {
                 MessageBox.Show("A test drive must be selected");
                 return;
@@ -448,7 +449,7 @@ namespace Year_14_CA_SSD
             }
             this.Close();
         }
-    
+
 
         private void Add_Customer_Button_Click(object sender, EventArgs e)
         {
@@ -457,11 +458,13 @@ namespace Year_14_CA_SSD
                 TestDrive.Invoke(this, new TestDrive_EventArgs { AddMode = true });
             }
             this.Close();
+            Reset_Labels();
         }
 
         private void Cancel_Button_Click(object sender, EventArgs e)
         {
-            if(Test_Drives_ListView.SelectedItems.Count != 1)
+            Reset_Labels();
+            if (Test_Drives_ListView.SelectedItems.Count != 1)
             {
                 MessageBox.Show("No entry selected");
             }
@@ -504,7 +507,6 @@ namespace Year_14_CA_SSD
                 }
             }
             Refresh_Page();
-
         }
         bool Can_Be_Cancelled(int testDriveId)
         {
@@ -526,6 +528,7 @@ namespace Year_14_CA_SSD
         private void Refresh_Button_Click(object sender, EventArgs e)
         {
             Refresh_Page();
+            Reset_Labels();
         }
         void Refresh_Page()
         {
@@ -879,6 +882,7 @@ namespace Year_14_CA_SSD
 
         private void Search_Button_Click(object sender, EventArgs e)
         {
+            Reset_Labels();
             if(Searching_Group_ComboBox.Text == "")
             {
                 MessageBox.Show("Pick a searching group first");
@@ -1023,6 +1027,7 @@ namespace Year_14_CA_SSD
 
         private void Remove_Test_Drive_Button_Click(object sender, EventArgs e)
         {
+            Reset_Labels();
             if (Test_Drives_ListView.SelectedItems.Count == 1)
             {
                 int testDriveId = Convert.ToInt32(testDrives[displayedIndexes[Test_Drives_ListView.SelectedItems[0].Index]][0]);
@@ -1042,6 +1047,7 @@ namespace Year_14_CA_SSD
 
         bool Test_Drive_Can_Be_Deleted(int testDriveId)
         {
+            return true;
             int nulls = 0;
             try
             {
@@ -1121,6 +1127,7 @@ namespace Year_14_CA_SSD
             Show_Cancelled_Button.Click += new EventHandler(Hide_Cancelled);
             Show_Cancelled_Button.BackgroundImage = Properties.Resources.cancel_visible;
             Display_TestDrives();
+            Reset_Labels();
         }
         void Hide_Cancelled(object sender, EventArgs e)
         {
@@ -1129,6 +1136,7 @@ namespace Year_14_CA_SSD
             Show_Cancelled_Button.Click += new EventHandler(Show_Cancelled);
             Show_Cancelled_Button.BackgroundImage = Properties.Resources.cancel_not_visible;
             Display_TestDrives();
+            Reset_Labels();
         }
 
         void Display_TestDrives()

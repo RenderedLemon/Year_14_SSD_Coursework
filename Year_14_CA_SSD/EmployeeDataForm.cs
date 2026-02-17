@@ -326,7 +326,7 @@ namespace Year_14_CA_SSD
                 Value_Tool_Tip.SetToolTip(Archived_Label, Archived_Label.Text);
 
                 bool available = Employee_Is_Available(Convert.ToInt32(employee[0]));
-                if(archived) { available = false; }
+                if(archived) { available = false; nextAvailable = DateTime.MinValue;}
 
                 Available_Label.Text = Globals.boolToYN(available); //stored as unavailable check in database
                 Value_Tool_Tip.SetToolTip(Available_Label, Available_Label.Text);
@@ -336,7 +336,7 @@ namespace Year_14_CA_SSD
                     Next_Available_Label.Text = "Now";
                     return;
                 }
-                if (nextAvailable != null)
+                if (nextAvailable != DateTime.MinValue)
                 {
                     Next_Available_Label.Text = Globals.removeSeconds(nextAvailable.ToString());
                 }
@@ -370,6 +370,7 @@ namespace Year_14_CA_SSD
 
         private void Search_Button_Click(object sender, EventArgs e)
         {
+            Reset_Labels();
             Filter_Employees();
             Display_Employees();
         }
@@ -394,6 +395,7 @@ namespace Year_14_CA_SSD
 
         private void Refresh_Button_Click(object sender, EventArgs e)
         {
+            Reset_Labels();
             Refresh_Page();
         }
         void Refresh_Page()
@@ -406,6 +408,7 @@ namespace Year_14_CA_SSD
 
         private void Delete_Button_Click(object sender, EventArgs e)
         {
+            Reset_Labels();
             if (Employee_ListView.SelectedItems.Count == 1)
             {
                 int id = Convert.ToInt32(employees[displayedIndexes[Employee_ListView.SelectedItems[0].Index]][0]);
@@ -496,6 +499,7 @@ namespace Year_14_CA_SSD
 
         private void Archive_Button_Click(object sender, EventArgs e)
         {
+            Reset_Labels();
             if (Employee_ListView.SelectedItems.Count != 1)
             {
                 MessageBox.Show("No employee was selected");
@@ -529,6 +533,7 @@ namespace Year_14_CA_SSD
         }
         void Show_Archive(object sender, EventArgs e)
         {
+            Reset_Labels();
             showArchived = true;
             Show_Archive_Button.Click -= new EventHandler(Show_Archive);
             Show_Archive_Button.Click += new EventHandler(Hide_Archive);
@@ -537,6 +542,7 @@ namespace Year_14_CA_SSD
         }
         void Hide_Archive(object sender, EventArgs e)
         {
+            Reset_Labels();
             showArchived = false;
             Show_Archive_Button.Click -= new EventHandler(Hide_Archive);
             Show_Archive_Button.Click += new EventHandler(Show_Archive);
@@ -546,6 +552,7 @@ namespace Year_14_CA_SSD
 
         private void Edit_Button_Click(object sender, EventArgs e)
         {
+            Reset_Labels();
             if (Employee_ListView.SelectedItems.Count == 1)
             {
                 if (Employee_ListView.SelectedItems[0].ForeColor == Color.DarkGray)
@@ -566,6 +573,7 @@ namespace Year_14_CA_SSD
 
         private void Add_Button_Click(object sender, EventArgs e)
         {
+            Reset_Labels();
             if (AddEmployee != null)
             {
                 AddEmployee.Invoke(this, new Add_Employee_EventArgs { AddMode = true });

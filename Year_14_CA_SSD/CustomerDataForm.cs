@@ -92,11 +92,13 @@ namespace Year_14_CA_SSD
         }
         private void Search_Button_Click(object sender, EventArgs e)
         {
+            Reset_Labels();
             Filter_Customers();
             Display_Archived();
         }
         private void Refresh_Button_Click(object sender, EventArgs e)
         {
+            Reset_Labels();
             Refresh_Page();
         }
         void Refresh_Page()
@@ -108,7 +110,8 @@ namespace Year_14_CA_SSD
         }
         private void Update_Customer_Button_Click(object sender, EventArgs e)
         {
-            if(ListViewCustomers.SelectedItems.Count == 1)
+            Reset_Labels();
+            if (ListViewCustomers.SelectedItems.Count == 1)
             {
                 int id = Convert.ToInt32(customers[displayedIndexes[ListViewCustomers.SelectedItems[0].Index]][0]);
                 if (ListViewCustomers.SelectedItems[0].ForeColor == Color.DarkGray)
@@ -125,6 +128,7 @@ namespace Year_14_CA_SSD
         }
         private void Remove_Customer_Button_Click(object sender, EventArgs e)
         {
+            Reset_Labels();
             if (ListViewCustomers.SelectedItems.Count != 1)
             {
                 MessageBox.Show("One customer must be selected");
@@ -156,6 +160,7 @@ namespace Year_14_CA_SSD
         }
         private void Add_Customer_Button_Click(object sender, EventArgs e)
         {
+            Reset_Labels();
             if (AddCustomer != null)
             {
                 AddCustomer.Invoke(this, new Add_Customer_EventArgs { AddMode = true });
@@ -333,6 +338,7 @@ namespace Year_14_CA_SSD
         }
         void Show_Archive(object sender,EventArgs e)
         {
+            Reset_Labels();
             showArchive = true;
             Show_Archive_Button.Click -= new EventHandler(Show_Archive);
             Show_Archive_Button.Click += new EventHandler(Hide_Archive);
@@ -341,6 +347,7 @@ namespace Year_14_CA_SSD
         }
         void Hide_Archive(object sender,EventArgs e)
         {
+            Reset_Labels();
             showArchive = false;
             Show_Archive_Button.Click -= new EventHandler(Hide_Archive);
             Show_Archive_Button.Click += new EventHandler(Show_Archive);
@@ -350,7 +357,8 @@ namespace Year_14_CA_SSD
 
         private void Archive_Button_Click(object sender, EventArgs e)
         {
-            if(!Globals.isManager)
+            Reset_Labels();
+            if (!Globals.isManager)
             {
                 MessageBox.Show("Needs manager approval");
                 return;

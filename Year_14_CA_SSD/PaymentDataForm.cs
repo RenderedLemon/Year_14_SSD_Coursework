@@ -171,6 +171,7 @@ namespace Year_14_CA_SSD
 
         private void Refresh_Button_Click(object sender, EventArgs e)
         {
+            Reset_Labels();
             Payments_ListView.Clear();
             payments.Clear();
             customers.Clear();
@@ -390,7 +391,8 @@ namespace Year_14_CA_SSD
 
         private void Search_Button_Click(object sender, EventArgs e)
         {
-            if(Filter_ComboBox.Text == "" || Filter_ComboBox.SelectedItem == null)
+            Reset_Labels();
+            if (Filter_ComboBox.Text == "" || Filter_ComboBox.SelectedItem == null)
             {
                 MessageBox.Show("Please pick something to search by");
                 return;
@@ -450,6 +452,7 @@ namespace Year_14_CA_SSD
 
         private void Mark_Paid_Button_Click(object sender, EventArgs e)
         {
+            Reset_Labels();
             if (Payments_ListView.SelectedItems.Count != 1)
             {
                 MessageBox.Show("A payment needs to be selected");
@@ -475,6 +478,7 @@ namespace Year_14_CA_SSD
                 {
                     MessageBox.Show("An error occurred when updating the payment");
                 }
+                Refresh_Button.PerformClick();
             }
             catch
             {
@@ -484,6 +488,7 @@ namespace Year_14_CA_SSD
         }
         void Show_Cancelled(object sender, EventArgs e)
         {
+            Reset_Labels();
             showCancelled = true;
             Show_Cancelled_Button.Click -= new EventHandler(Show_Cancelled);
             Show_Cancelled_Button.Click += new EventHandler(Hide_Cancelled);
@@ -492,6 +497,7 @@ namespace Year_14_CA_SSD
         }
         void Hide_Cancelled(object sender, EventArgs e)
         {
+            Reset_Labels();
             showCancelled = false;
             Show_Cancelled_Button.Click -= new EventHandler(Hide_Cancelled);
             Show_Cancelled_Button.Click += new EventHandler(Show_Cancelled);
