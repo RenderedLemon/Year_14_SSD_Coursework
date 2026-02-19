@@ -36,6 +36,7 @@ namespace Year_14_CA_SSD
         private void TestDriveDataForm_Load(object sender, EventArgs e)
         {
             Setup_ListView();
+            Globals.userGuidePage = 45;
         }
         void Setup_ListView()
         {

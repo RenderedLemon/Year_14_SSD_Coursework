@@ -256,6 +256,7 @@ namespace Year_14_CA_SSD
 
         private void CarReturnForm_Load(object sender, EventArgs e)
         {
+            Globals.userGuidePage = 50;
             Clear_Details();
             Date_DateTimePicker.MaxDate = DateTime.Now.AddDays(7);
             Time_Returned_DateTimePicker.MaxDate = DateTime.Now;

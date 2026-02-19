@@ -59,6 +59,7 @@ namespace Year_14_CA_SSD
             this.DOB_DateTimePicker = new System.Windows.Forms.DateTimePicker();
             this.Address_Details_GroupBox = new System.Windows.Forms.GroupBox();
             this.License_Details_GroupBox = new System.Windows.Forms.GroupBox();
+            this.Issue_Invalid_Label = new System.Windows.Forms.Label();
             this.Expiry_Invalid_Label = new System.Windows.Forms.Label();
             this.Issue_Label = new System.Windows.Forms.Label();
             this.Expiry_Label = new System.Windows.Forms.Label();
@@ -69,7 +70,6 @@ namespace Year_14_CA_SSD
             this.History_GroupBox = new System.Windows.Forms.GroupBox();
             this.Damaged_Vehicle_CheckBox = new System.Windows.Forms.CheckBox();
             this.Error_ToolTip = new System.Windows.Forms.ToolTip(this.components);
-            this.Issue_Invalid_Label = new System.Windows.Forms.Label();
             this.Contact_Details_GroupBox.SuspendLayout();
             this.Personal_Details_GroupBox.SuspendLayout();
             this.Address_Details_GroupBox.SuspendLayout();
@@ -80,7 +80,7 @@ namespace Year_14_CA_SSD
             // Add_Customer_Button
             // 
             this.Add_Customer_Button.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.Add_Customer_Button.Location = new System.Drawing.Point(954, 520);
+            this.Add_Customer_Button.Location = new System.Drawing.Point(923, 520);
             this.Add_Customer_Button.Name = "Add_Customer_Button";
             this.Add_Customer_Button.Size = new System.Drawing.Size(221, 64);
             this.Add_Customer_Button.TabIndex = 37;
@@ -301,7 +301,7 @@ namespace Year_14_CA_SSD
             // Back_Button
             // 
             this.Back_Button.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.Back_Button.Location = new System.Drawing.Point(842, 520);
+            this.Back_Button.Location = new System.Drawing.Point(811, 520);
             this.Back_Button.Name = "Back_Button";
             this.Back_Button.Size = new System.Drawing.Size(106, 64);
             this.Back_Button.TabIndex = 36;
@@ -410,6 +410,18 @@ namespace Year_14_CA_SSD
             this.License_Details_GroupBox.TabStop = false;
             this.License_Details_GroupBox.Text = "License Details";
             // 
+            // Issue_Invalid_Label
+            // 
+            this.Issue_Invalid_Label.AutoSize = true;
+            this.Issue_Invalid_Label.Font = new System.Drawing.Font("Segoe UI", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.Issue_Invalid_Label.ForeColor = System.Drawing.Color.Red;
+            this.Issue_Invalid_Label.Location = new System.Drawing.Point(229, 68);
+            this.Issue_Invalid_Label.Name = "Issue_Invalid_Label";
+            this.Issue_Invalid_Label.Size = new System.Drawing.Size(146, 30);
+            this.Issue_Invalid_Label.TabIndex = 33;
+            this.Issue_Invalid_Label.Text = "Issue is invalid";
+            this.Issue_Invalid_Label.Visible = false;
+            // 
             // Expiry_Invalid_Label
             // 
             this.Expiry_Invalid_Label.AutoSize = true;
@@ -515,18 +527,6 @@ namespace Year_14_CA_SSD
             this.Error_ToolTip.InitialDelay = 0;
             this.Error_ToolTip.ReshowDelay = 0;
             this.Error_ToolTip.ToolTipIcon = System.Windows.Forms.ToolTipIcon.Warning;
-            // 
-            // Issue_Invalid_Label
-            // 
-            this.Issue_Invalid_Label.AutoSize = true;
-            this.Issue_Invalid_Label.Font = new System.Drawing.Font("Segoe UI", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.Issue_Invalid_Label.ForeColor = System.Drawing.Color.Red;
-            this.Issue_Invalid_Label.Location = new System.Drawing.Point(229, 68);
-            this.Issue_Invalid_Label.Name = "Issue_Invalid_Label";
-            this.Issue_Invalid_Label.Size = new System.Drawing.Size(146, 30);
-            this.Issue_Invalid_Label.TabIndex = 33;
-            this.Issue_Invalid_Label.Text = "Issue is invalid";
-            this.Issue_Invalid_Label.Visible = false;
             // 
             // AddCustomerForm
             // 

@@ -25,6 +25,7 @@ namespace Year_14_CA_SSD
         }
         private void CustomerDataForm_Load(object sender, EventArgs e)
         {
+            Globals.userGuidePage = 27;
             Setup_Form();
             Reset_Labels();
         }

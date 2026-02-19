@@ -30,15 +30,21 @@ namespace Year_14_CA_SSD
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(PanelForm));
             this.Screen_Panel = new System.Windows.Forms.Panel();
             this.Taskbar_FlowPanel = new System.Windows.Forms.FlowLayoutPanel();
+            this.Sidebar_FlowPanel = new System.Windows.Forms.FlowLayoutPanel();
+            this.Base_ToolTip = new System.Windows.Forms.ToolTip(this.components);
+            this.Clock_Label = new System.Windows.Forms.Label();
+            this.Clock_Timer = new System.Windows.Forms.Timer(this.components);
+            this.Help_Button = new System.Windows.Forms.Button();
+            this.Login_Button = new System.Windows.Forms.PictureBox();
             this.Moving_Cars_Button = new System.Windows.Forms.PictureBox();
             this.Adding_Cars_Button = new System.Windows.Forms.PictureBox();
             this.Selling_Cars_Button = new System.Windows.Forms.PictureBox();
             this.Staff_Button = new System.Windows.Forms.PictureBox();
             this.Customers_Button = new System.Windows.Forms.PictureBox();
             this.Payment_Button = new System.Windows.Forms.PictureBox();
-            this.Sidebar_FlowPanel = new System.Windows.Forms.FlowLayoutPanel();
             this.Sidebar_Function1_PictureBox = new System.Windows.Forms.PictureBox();
             this.Test_Drive_Button = new System.Windows.Forms.PictureBox();
             this.Sidebar_Function2_PictureBox = new System.Windows.Forms.PictureBox();
@@ -58,18 +64,15 @@ namespace Year_14_CA_SSD
             this.Reports_Button = new System.Windows.Forms.PictureBox();
             this.Filler_Button1_PictureBox = new System.Windows.Forms.PictureBox();
             this.Filler_Button3_PictureBox = new System.Windows.Forms.PictureBox();
-            this.Base_ToolTip = new System.Windows.Forms.ToolTip(this.components);
-            this.Login_Button = new System.Windows.Forms.PictureBox();
-            this.Clock_Label = new System.Windows.Forms.Label();
-            this.Clock_Timer = new System.Windows.Forms.Timer(this.components);
             this.Taskbar_FlowPanel.SuspendLayout();
+            this.Sidebar_FlowPanel.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.Login_Button)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.Moving_Cars_Button)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.Adding_Cars_Button)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.Selling_Cars_Button)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.Staff_Button)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.Customers_Button)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.Payment_Button)).BeginInit();
-            this.Sidebar_FlowPanel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.Sidebar_Function1_PictureBox)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.Test_Drive_Button)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.Sidebar_Function2_PictureBox)).BeginInit();
@@ -89,7 +92,6 @@ namespace Year_14_CA_SSD
             ((System.ComponentModel.ISupportInitialize)(this.Reports_Button)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.Filler_Button1_PictureBox)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.Filler_Button3_PictureBox)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.Login_Button)).BeginInit();
             this.SuspendLayout();
             // 
             // Screen_Panel
@@ -114,6 +116,88 @@ namespace Year_14_CA_SSD
             this.Taskbar_FlowPanel.Name = "Taskbar_FlowPanel";
             this.Taskbar_FlowPanel.Size = new System.Drawing.Size(1355, 91);
             this.Taskbar_FlowPanel.TabIndex = 5;
+            // 
+            // Sidebar_FlowPanel
+            // 
+            this.Sidebar_FlowPanel.BackColor = System.Drawing.SystemColors.ControlDark;
+            this.Sidebar_FlowPanel.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.Sidebar_FlowPanel.Controls.Add(this.Sidebar_Function1_PictureBox);
+            this.Sidebar_FlowPanel.Controls.Add(this.Test_Drive_Button);
+            this.Sidebar_FlowPanel.Controls.Add(this.Sidebar_Function2_PictureBox);
+            this.Sidebar_FlowPanel.Controls.Add(this.Car_Servicing_Button);
+            this.Sidebar_FlowPanel.Controls.Add(this.Sidebar_Function3_PictureBox);
+            this.Sidebar_FlowPanel.Controls.Add(this.Employee_Database_Button);
+            this.Sidebar_FlowPanel.Controls.Add(this.Sidebar_Function4_PictureBox);
+            this.Sidebar_FlowPanel.Controls.Add(this.Payment_Database_Button);
+            this.Sidebar_FlowPanel.Controls.Add(this.Sidebar_Function5_PictureBox);
+            this.Sidebar_FlowPanel.Controls.Add(this.Customer_Database_Button);
+            this.Sidebar_FlowPanel.Controls.Add(this.Filler_Button2_PictureBox);
+            this.Sidebar_FlowPanel.Controls.Add(this.Filler_Button5_PictureBox);
+            this.Sidebar_FlowPanel.Controls.Add(this.Filler_Button4_PictureBox);
+            this.Sidebar_FlowPanel.Controls.Add(this.Car_Return_Button);
+            this.Sidebar_FlowPanel.Controls.Add(this.Calender_Button);
+            this.Sidebar_FlowPanel.Controls.Add(this.Test_Drive_Data_Button);
+            this.Sidebar_FlowPanel.Controls.Add(this.Reports_Button);
+            this.Sidebar_FlowPanel.Controls.Add(this.Filler_Button1_PictureBox);
+            this.Sidebar_FlowPanel.Controls.Add(this.Filler_Button3_PictureBox);
+            this.Sidebar_FlowPanel.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
+            this.Sidebar_FlowPanel.Location = new System.Drawing.Point(1, 90);
+            this.Sidebar_FlowPanel.Margin = new System.Windows.Forms.Padding(0);
+            this.Sidebar_FlowPanel.Name = "Sidebar_FlowPanel";
+            this.Sidebar_FlowPanel.Padding = new System.Windows.Forms.Padding(14, 0, 0, 0);
+            this.Sidebar_FlowPanel.Size = new System.Drawing.Size(121, 595);
+            this.Sidebar_FlowPanel.TabIndex = 8;
+            this.Sidebar_FlowPanel.TabStop = true;
+            // 
+            // Base_ToolTip
+            // 
+            this.Base_ToolTip.AutomaticDelay = 200;
+            // 
+            // Clock_Label
+            // 
+            this.Clock_Label.BackColor = System.Drawing.SystemColors.ControlDark;
+            this.Clock_Label.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.Clock_Label.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.Clock_Label.Location = new System.Drawing.Point(1, 685);
+            this.Clock_Label.Name = "Clock_Label";
+            this.Clock_Label.Size = new System.Drawing.Size(121, 61);
+            this.Clock_Label.TabIndex = 6;
+            this.Clock_Label.Text = "15:59\r\n07/11/2025";
+            this.Clock_Label.TextAlign = System.Drawing.ContentAlignment.TopCenter;
+            // 
+            // Clock_Timer
+            // 
+            this.Clock_Timer.Enabled = true;
+            this.Clock_Timer.Interval = 1000;
+            this.Clock_Timer.Tick += new System.EventHandler(this.Clock_Timer_Tick);
+            // 
+            // Help_Button
+            // 
+            this.Help_Button.BackColor = System.Drawing.SystemColors.Control;
+            this.Help_Button.BackgroundImage = global::Year_14_CA_SSD.Properties.Resources.help;
+            this.Help_Button.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.Help_Button.FlatAppearance.BorderSize = 0;
+            this.Help_Button.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.Help_Button.Location = new System.Drawing.Point(1280, 670);
+            this.Help_Button.Name = "Help_Button";
+            this.Help_Button.Size = new System.Drawing.Size(64, 64);
+            this.Help_Button.TabIndex = 100;
+            this.Help_Button.UseVisualStyleBackColor = false;
+            this.Help_Button.Click += new System.EventHandler(this.Help_Button_Click);
+            // 
+            // Login_Button
+            // 
+            this.Login_Button.BackColor = System.Drawing.SystemColors.ControlDarkDark;
+            this.Login_Button.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.Login_Button.Image = global::Year_14_CA_SSD.Properties.Resources.login;
+            this.Login_Button.Location = new System.Drawing.Point(1260, 1);
+            this.Login_Button.Name = "Login_Button";
+            this.Login_Button.Size = new System.Drawing.Size(87, 87);
+            this.Login_Button.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.Login_Button.TabIndex = 9;
+            this.Login_Button.TabStop = false;
+            this.Base_ToolTip.SetToolTip(this.Login_Button, "Account");
+            this.Login_Button.Click += new System.EventHandler(this.Login_Button_Click);
             // 
             // Moving_Cars_Button
             // 
@@ -198,38 +282,6 @@ namespace Year_14_CA_SSD
             this.Payment_Button.TabStop = false;
             this.Base_ToolTip.SetToolTip(this.Payment_Button, "Payments");
             this.Payment_Button.Click += new System.EventHandler(this.Payment_Button_Click);
-            // 
-            // Sidebar_FlowPanel
-            // 
-            this.Sidebar_FlowPanel.BackColor = System.Drawing.SystemColors.ControlDark;
-            this.Sidebar_FlowPanel.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.Sidebar_FlowPanel.Controls.Add(this.Sidebar_Function1_PictureBox);
-            this.Sidebar_FlowPanel.Controls.Add(this.Test_Drive_Button);
-            this.Sidebar_FlowPanel.Controls.Add(this.Sidebar_Function2_PictureBox);
-            this.Sidebar_FlowPanel.Controls.Add(this.Car_Servicing_Button);
-            this.Sidebar_FlowPanel.Controls.Add(this.Sidebar_Function3_PictureBox);
-            this.Sidebar_FlowPanel.Controls.Add(this.Employee_Database_Button);
-            this.Sidebar_FlowPanel.Controls.Add(this.Sidebar_Function4_PictureBox);
-            this.Sidebar_FlowPanel.Controls.Add(this.Payment_Database_Button);
-            this.Sidebar_FlowPanel.Controls.Add(this.Sidebar_Function5_PictureBox);
-            this.Sidebar_FlowPanel.Controls.Add(this.Customer_Database_Button);
-            this.Sidebar_FlowPanel.Controls.Add(this.Filler_Button2_PictureBox);
-            this.Sidebar_FlowPanel.Controls.Add(this.Filler_Button5_PictureBox);
-            this.Sidebar_FlowPanel.Controls.Add(this.Filler_Button4_PictureBox);
-            this.Sidebar_FlowPanel.Controls.Add(this.Car_Return_Button);
-            this.Sidebar_FlowPanel.Controls.Add(this.Calender_Button);
-            this.Sidebar_FlowPanel.Controls.Add(this.Test_Drive_Data_Button);
-            this.Sidebar_FlowPanel.Controls.Add(this.Reports_Button);
-            this.Sidebar_FlowPanel.Controls.Add(this.Filler_Button1_PictureBox);
-            this.Sidebar_FlowPanel.Controls.Add(this.Filler_Button3_PictureBox);
-            this.Sidebar_FlowPanel.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
-            this.Sidebar_FlowPanel.Location = new System.Drawing.Point(1, 90);
-            this.Sidebar_FlowPanel.Margin = new System.Windows.Forms.Padding(0);
-            this.Sidebar_FlowPanel.Name = "Sidebar_FlowPanel";
-            this.Sidebar_FlowPanel.Padding = new System.Windows.Forms.Padding(14, 0, 0, 0);
-            this.Sidebar_FlowPanel.Size = new System.Drawing.Size(121, 595);
-            this.Sidebar_FlowPanel.TabIndex = 8;
-            this.Sidebar_FlowPanel.TabStop = true;
             // 
             // Sidebar_Function1_PictureBox
             // 
@@ -478,64 +530,31 @@ namespace Year_14_CA_SSD
             this.Filler_Button3_PictureBox.TabIndex = 16;
             this.Filler_Button3_PictureBox.TabStop = false;
             // 
-            // Base_ToolTip
-            // 
-            this.Base_ToolTip.AutomaticDelay = 200;
-            // 
-            // Login_Button
-            // 
-            this.Login_Button.BackColor = System.Drawing.SystemColors.ControlDarkDark;
-            this.Login_Button.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.Login_Button.Image = global::Year_14_CA_SSD.Properties.Resources.login;
-            this.Login_Button.Location = new System.Drawing.Point(1260, 1);
-            this.Login_Button.Name = "Login_Button";
-            this.Login_Button.Size = new System.Drawing.Size(87, 87);
-            this.Login_Button.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.Login_Button.TabIndex = 9;
-            this.Login_Button.TabStop = false;
-            this.Base_ToolTip.SetToolTip(this.Login_Button, "Account");
-            this.Login_Button.Click += new System.EventHandler(this.Login_Button_Click);
-            // 
-            // Clock_Label
-            // 
-            this.Clock_Label.BackColor = System.Drawing.SystemColors.ControlDark;
-            this.Clock_Label.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.Clock_Label.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.Clock_Label.Location = new System.Drawing.Point(1, 685);
-            this.Clock_Label.Name = "Clock_Label";
-            this.Clock_Label.Size = new System.Drawing.Size(121, 61);
-            this.Clock_Label.TabIndex = 6;
-            this.Clock_Label.Text = "15:59\r\n07/11/2025";
-            this.Clock_Label.TextAlign = System.Drawing.ContentAlignment.TopCenter;
-            // 
-            // Clock_Timer
-            // 
-            this.Clock_Timer.Enabled = true;
-            this.Clock_Timer.Interval = 1000;
-            this.Clock_Timer.Tick += new System.EventHandler(this.Clock_Timer_Tick);
-            // 
             // PanelForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.SystemColors.ActiveBorder;
             this.ClientSize = new System.Drawing.Size(1350, 741);
+            this.Controls.Add(this.Help_Button);
             this.Controls.Add(this.Login_Button);
             this.Controls.Add(this.Clock_Label);
             this.Controls.Add(this.Taskbar_FlowPanel);
             this.Controls.Add(this.Sidebar_FlowPanel);
             this.Controls.Add(this.Screen_Panel);
+            this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Name = "PanelForm";
             this.Text = "Doherty Cars";
             this.Load += new System.EventHandler(this.PanelForm_Load);
             this.Taskbar_FlowPanel.ResumeLayout(false);
+            this.Sidebar_FlowPanel.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.Login_Button)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.Moving_Cars_Button)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.Adding_Cars_Button)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.Selling_Cars_Button)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.Staff_Button)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.Customers_Button)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.Payment_Button)).EndInit();
-            this.Sidebar_FlowPanel.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.Sidebar_Function1_PictureBox)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.Test_Drive_Button)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.Sidebar_Function2_PictureBox)).EndInit();
@@ -555,7 +574,6 @@ namespace Year_14_CA_SSD
             ((System.ComponentModel.ISupportInitialize)(this.Reports_Button)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.Filler_Button1_PictureBox)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.Filler_Button3_PictureBox)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.Login_Button)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -594,5 +612,6 @@ namespace Year_14_CA_SSD
         private System.Windows.Forms.PictureBox Filler_Button1_PictureBox;
         private System.Windows.Forms.PictureBox Filler_Button2_PictureBox;
         private System.Windows.Forms.PictureBox Filler_Button3_PictureBox;
+        private System.Windows.Forms.Button Help_Button;
     }
 }

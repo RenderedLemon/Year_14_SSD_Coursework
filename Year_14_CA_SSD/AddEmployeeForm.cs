@@ -28,6 +28,7 @@ namespace Year_14_CA_SSD
         {
             if(!addMode)
             {
+                Globals.userGuidePage = 30;
                 Load_Employee_Data();
                 Setup_Edit();
             }

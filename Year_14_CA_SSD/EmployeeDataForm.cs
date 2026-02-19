@@ -27,6 +27,7 @@ namespace Year_14_CA_SSD
 
         private void EmployeeDataForm_Load(object sender, EventArgs e)
         {
+            Globals.userGuidePage = 34;
             Setup_Form();
             Reset_Labels();
         }

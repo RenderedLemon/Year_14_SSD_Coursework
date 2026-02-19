@@ -333,6 +333,7 @@
       <DependentUpon>MyDatabase.mdf</DependentUpon>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
+    <None Include="resources\help.png" />
     <None Include="resources\left arrow.png" />
     <None Include="resources\sidebar function 5.png" />
     <None Include="resources\sidebar function 4.png" />

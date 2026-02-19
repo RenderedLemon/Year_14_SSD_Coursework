@@ -25,6 +25,7 @@ namespace Year_14_CA_SSD
 
         private void AddCustomerForm_Load(object sender, EventArgs e)
         {
+            Globals.userGuidePage = 22;
             DOB_DateTimePicker.MaxDate = DateTime.Now.AddYears(-16);
             DOB_DateTimePicker.MinDate = new DateTime(1900,1,1);
             Issue_DateTimePicker.MaxDate = DateTime.Now;

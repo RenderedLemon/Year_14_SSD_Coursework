@@ -910,7 +910,7 @@ namespace Year_14_CA_SSD
             // Return_Button
             // 
             this.Return_Button.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.Return_Button.Location = new System.Drawing.Point(984, 521);
+            this.Return_Button.Location = new System.Drawing.Point(969, 521);
             this.Return_Button.Name = "Return_Button";
             this.Return_Button.Size = new System.Drawing.Size(183, 50);
             this.Return_Button.TabIndex = 18;

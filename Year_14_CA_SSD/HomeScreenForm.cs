@@ -31,9 +31,11 @@ namespace Year_14_CA_SSD
             {
                 Message_Label.Visible = true;
                 Message_Button.Visible = true;
+                Globals.userGuidePage = 4;
             }
             else
             {
+                Globals.userGuidePage = 7;
                 Check_Car_Returns();
             }
         }

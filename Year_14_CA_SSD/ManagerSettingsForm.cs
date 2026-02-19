@@ -16,6 +16,7 @@ namespace Year_14_CA_SSD
         public ManagerSettingsForm()
         {
             InitializeComponent();
+            Globals.userGuidePage = 48;
         }
 
         private void Apply_Button_Click(object sender, EventArgs e)

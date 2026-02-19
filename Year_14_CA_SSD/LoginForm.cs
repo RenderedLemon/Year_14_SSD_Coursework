@@ -155,6 +155,7 @@ namespace Year_14_CA_SSD
         private void LoginForm_Load(object sender, EventArgs e)
         {
             Username_TextBox.Focus();
+            Globals.userGuidePage = 5;
         }
 
         private void Username_TextBox_TextChanged(object sender, EventArgs e)

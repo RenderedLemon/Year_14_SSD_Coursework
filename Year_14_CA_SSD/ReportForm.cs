@@ -16,6 +16,7 @@ namespace Year_14_CA_SSD
         public ReportForm()
         {
             InitializeComponent();
+            Globals.userGuidePage = 1;
         }
         public void Load_Customer_Report()
         {

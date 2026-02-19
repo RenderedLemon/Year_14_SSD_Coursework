@@ -26,6 +26,7 @@ namespace Year_14_CA_SSD
 
         private void TestDriveBookingForm_Load(object sender, EventArgs e)
         {
+            Globals.userGuidePage = 37;
             Date_DateTimePicker.MinDate = DateTime.Now;
             Date_DateTimePicker.MaxDate = DateTime.Now.AddYears(1);
             Start_Time_ComboBox.Items.Clear();

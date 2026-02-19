@@ -458,7 +458,7 @@ namespace Year_14_CA_SSD
             // Back_Button
             // 
             this.Back_Button.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.Back_Button.Location = new System.Drawing.Point(842, 522);
+            this.Back_Button.Location = new System.Drawing.Point(827, 522);
             this.Back_Button.Name = "Back_Button";
             this.Back_Button.Size = new System.Drawing.Size(106, 64);
             this.Back_Button.TabIndex = 50;
@@ -469,7 +469,7 @@ namespace Year_14_CA_SSD
             // Add_Employee_Button
             // 
             this.Add_Employee_Button.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.Add_Employee_Button.Location = new System.Drawing.Point(954, 522);
+            this.Add_Employee_Button.Location = new System.Drawing.Point(939, 522);
             this.Add_Employee_Button.Name = "Add_Employee_Button";
             this.Add_Employee_Button.Size = new System.Drawing.Size(221, 64);
             this.Add_Employee_Button.TabIndex = 49;

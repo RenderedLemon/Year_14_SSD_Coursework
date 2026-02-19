@@ -27,6 +27,7 @@ namespace Year_14_CA_SSD
 
         private void PaymentDataForm_Load(object sender, EventArgs e)
         {
+            Globals.userGuidePage = 46;
             Setup_ListView();
             Reset_Labels();
         }

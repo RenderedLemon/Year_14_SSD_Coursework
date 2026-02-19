@@ -14,6 +14,7 @@ namespace Year_14_CA_SSD
     {
         public CarServicingForm()
         {
+            Globals.userGuidePage = 2;
             InitializeComponent();
         }
     }

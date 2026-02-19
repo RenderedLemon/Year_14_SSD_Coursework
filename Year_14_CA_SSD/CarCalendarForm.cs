@@ -23,6 +23,7 @@ namespace Year_14_CA_SSD
 
         private void CarCalendarForm_Load(object sender, EventArgs e)
         {
+            Globals.userGuidePage = 2;
             int month = DateTime.Now.Month - 1;
             if (month < 0)
             {

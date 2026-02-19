@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using System.Diagnostics;
+using System.Text.RegularExpressions;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -589,6 +591,20 @@ namespace Year_14_CA_SSD
             Reset_Sidebar_Highlights();
             Car_Servicing_Button.BackColor = Color.FromArgb(145, 145, 145);
             Load_CarServicingForm(this, EventArgs.Empty);
+        }
+
+        private void Help_Button_Click(object sender, EventArgs e)
+        {
+            string fullPath = AppDomain.CurrentDomain.BaseDirectory;
+            string shortPath = fullPath.Remove(fullPath.Length - 11);
+            string filePath = $"{shortPath}\\resources\\Userguide.pdf";
+            Process process = new Process();
+            ProcessStartInfo startInfo = new ProcessStartInfo();
+            process.StartInfo = startInfo;
+            startInfo.FileName = "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe";
+            startInfo.Arguments = $"file:\\\\\\{filePath}#page={Globals.userGuidePage}";
+            startInfo.UseShellExecute = true;
+            process.Start();
         }
     }
 }

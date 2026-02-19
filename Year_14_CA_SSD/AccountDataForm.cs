@@ -21,6 +21,7 @@ namespace Year_14_CA_SSD
         string[] employeeData;
         private void LoginDataForm_Load(object sender, EventArgs e)
         {
+            Globals.userGuidePage = 1;
             Display_Employee_Data();
             if(!Globals.isManager)
             {

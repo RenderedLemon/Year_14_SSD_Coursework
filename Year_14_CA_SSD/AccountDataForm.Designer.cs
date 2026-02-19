@@ -74,7 +74,7 @@ namespace Year_14_CA_SSD
             // Sign_Out_Button
             // 
             this.Sign_Out_Button.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.Sign_Out_Button.Location = new System.Drawing.Point(1063, 517);
+            this.Sign_Out_Button.Location = new System.Drawing.Point(981, 520);
             this.Sign_Out_Button.Name = "Sign_Out_Button";
             this.Sign_Out_Button.Size = new System.Drawing.Size(112, 64);
             this.Sign_Out_Button.TabIndex = 10;
@@ -105,7 +105,7 @@ namespace Year_14_CA_SSD
             // Manager_Settings_Button
             // 
             this.Manager_Settings_Button.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.Manager_Settings_Button.Location = new System.Drawing.Point(829, 517);
+            this.Manager_Settings_Button.Location = new System.Drawing.Point(747, 520);
             this.Manager_Settings_Button.Name = "Manager_Settings_Button";
             this.Manager_Settings_Button.Size = new System.Drawing.Size(228, 64);
             this.Manager_Settings_Button.TabIndex = 9;
