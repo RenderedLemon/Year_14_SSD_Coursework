@@ -25,7 +25,6 @@ namespace Year_14_CA_SSD
 
         private void AddCustomerForm_Load(object sender, EventArgs e)
         {
-            Globals.userGuidePage = 22;
             DOB_DateTimePicker.MaxDate = DateTime.Now.AddYears(-16);
             DOB_DateTimePicker.MinDate = new DateTime(1900,1,1);
             Issue_DateTimePicker.MaxDate = DateTime.Now;
@@ -34,11 +33,13 @@ namespace Year_14_CA_SSD
             Expiry_DateTimePicker.MaxDate = DateTime.Now.AddYears(20);
             if (addMode)
             {
+                Globals.userGuidePage = 22;
                 Title_Label.Text = "Add Customer";
                 Add_Customer_Button.Text = "Add Customer";
             }
             else
             {
+                Globals.userGuidePage = 24;
                 Title_Label.Text = "Edit Customer";
                 Add_Customer_Button.Text = "Apply Changes";
                 Load_Customer_Data();
@@ -85,48 +86,88 @@ namespace Year_14_CA_SSD
                 Error_ToolTip.SetToolTip(First_Name_TextBox, "First Name is invalid \n Check that it is not empty and has no numbers or special characters \n If a double barrel name is used, use a space not a hypen");
                 valid = false;
             }
-            if(Middle_Name_TextBox.Text != "" && !Globals.validName(Middle_Name_TextBox.Text))
+            else
+            {
+                First_Name_TextBox.BackColor = SystemColors.Window;
+            }
+
+            if (Middle_Name_TextBox.Text != "" && !Globals.validName(Middle_Name_TextBox.Text))
             {
                 Middle_Name_TextBox.BackColor = Color.Salmon;
                 Error_ToolTip.SetToolTip(Middle_Name_TextBox, "Middle Name is invalid \n If filled in, it must not have any numebr or special characters \n If a double barrel name is used, use a space");
                 valid = false;
             }
-            if(!Globals.validName(Last_Name_TextBox.Text))
+            else
+            {
+                Middle_Name_TextBox.BackColor = SystemColors.Window;
+            }
+
+            if (!Globals.validName(Last_Name_TextBox.Text))
             {
                 Last_Name_TextBox.BackColor = Color.Salmon;
                 Error_ToolTip.SetToolTip(Last_Name_TextBox, "Last Name is invalid \n Check that it is not empty and has no number or special characters \n If a double barrel name is used, use a space instead of a hypen");
                 valid = false;
             }
-            if(!Globals.validAddress(Address_Line1_TextBox.Text))
+            else
+            {
+                Last_Name_TextBox.BackColor = SystemColors.Window;
+            }
+
+            if (!Globals.validAddress(Address_Line1_TextBox.Text))
             {
                 Address_Line1_TextBox.BackColor = Color.Salmon;
                 Error_ToolTip.SetToolTip(Address_Line1_TextBox, "Address Line 1 is invalid \n Check that it is filled in and not left empty");
                 valid = false;
             }
+            else
+            {
+                Address_Line1_TextBox.BackColor = SystemColors.Window;
+            }
+
             if (Address_Line2_TextBox.Text != "" && !Globals.validAddress(Address_Line2_TextBox.Text))
             {
                 Address_Line2_TextBox.BackColor = Color.Salmon;
                 Error_ToolTip.SetToolTip(Address_Line2_TextBox, "Address Line 2 is invalid \n Check that it is filled in and not left empty");
                 valid = false;
             }
+            else
+            {
+                Address_Line2_TextBox.BackColor = SystemColors.Window;
+            }
+
             if (!Globals.validAddress(Address_Line3_TextBox.Text) || !Globals.validString(Address_Line3_TextBox.Text, 50, 1, false, false, true,true,true)) //can't have numbers in line 3
             {
                 Address_Line3_TextBox.BackColor = Color.Salmon;
                 Error_ToolTip.SetToolTip(Address_Line3_TextBox, "Address Line 3 is invalid");
                 valid = false;
             }
+            else
+            {
+                Address_Line3_TextBox.BackColor = SystemColors.Window;
+            }
+
             if (!Globals.validPostCode(PostCode_TextBox.Text))
             {
                 PostCode_TextBox.BackColor = Color.Salmon;
                 Error_ToolTip.SetToolTip(PostCode_TextBox, "Postcode is invalid \n Make sure it is in the correct format");
                 valid = false;
             }
-            if(!Globals.validDriversNumber(License_Number_TextBox.Text,DOB_DateTimePicker.Value,First_Name_TextBox.Text,Middle_Name_TextBox.Text,Last_Name_TextBox.Text))
+            else
+            {
+                PostCode_TextBox.BackColor = SystemColors.Window;
+            }
+
+            if (!Globals.validDriversNumber(License_Number_TextBox.Text,DOB_DateTimePicker.Value,First_Name_TextBox.Text,Middle_Name_TextBox.Text,Last_Name_TextBox.Text))
             {
                 License_Number_TextBox.BackColor = Color.Salmon;
                 Error_ToolTip.SetToolTip(License_Number_TextBox, "License Number is invalid \n Make sure you have inputted it correctly \n If you are using a Irish License, use your drivers number at 4b on your license");
                 valid = false;
             }
+            else
+            {
+                License_Number_TextBox.BackColor = SystemColors.Window;
+            }
+
             int age = Get_Age();
             if (age != 0)
             {
@@ -174,11 +215,19 @@ namespace Year_14_CA_SSD
                 Error_ToolTip.SetToolTip(Phone_Number_TextBox, "Phone number is invalid \n ensure that you put 0 in front of a UK number");
                 valid = false;
             }
-            if(!Globals.validEmail(Email_Address_TextBox.Text))
+            else
+            {
+                Phone_Number_TextBox.BackColor = SystemColors.Window;
+            }
+            if (!Globals.validEmail(Email_Address_TextBox.Text))
             {
                 Email_Address_TextBox.BackColor = Color.Salmon;
                 Error_ToolTip.SetToolTip(Email_Address_TextBox, "Email Address in invalid \n Ensure you have spelt it correctly");
                 valid = false;
+            }
+            else
+            {
+                Email_Address_TextBox.BackColor = SystemColors.Window;
             }
             return valid;
         }

@@ -26,9 +26,10 @@ namespace Year_14_CA_SSD
 
         private void AddEmployeeForm_Load(object sender, EventArgs e)
         {
-            if(!addMode)
+            Globals.userGuidePage = 30;
+            if (!addMode)
             {
-                Globals.userGuidePage = 30;
+                Globals.userGuidePage = 32;
                 Load_Employee_Data();
                 Setup_Edit();
             }
@@ -148,72 +149,132 @@ namespace Year_14_CA_SSD
                 Error_ToolTip.SetToolTip(First_Name_TextBox, "First Name is invalid \n Check that it is not empty and has no numbers or special characters \n If a double barrel name is used, use a space not a hypen");
                 valid = false;
             }
-            if(Middle_Name_TextBox.Text != "" && !Globals.validName(Middle_Name_TextBox.Text))
+            else
+            {
+                First_Name_TextBox.BackColor = SystemColors.Window;
+            }
+
+            if (Middle_Name_TextBox.Text != "" && !Globals.validName(Middle_Name_TextBox.Text))
             {
                 Middle_Name_TextBox.BackColor = Color.Salmon;
                 Error_ToolTip.SetToolTip(Middle_Name_TextBox, "Middle Name is invalid \n If filled in, it must not have any numebr or special characters \n If a double barrel name is used, use a space");
                 valid = false;
             }
+            else
+            {
+                Middle_Name_TextBox.BackColor = SystemColors.Window;
+            }
+
             if (!Globals.validName(Last_Name_TextBox.Text))
             {
                 Last_Name_TextBox.BackColor = Color.Salmon;
                 Error_ToolTip.SetToolTip(Last_Name_TextBox, "Last Name is invalid \n Check that it is not empty and has no number or special characters \n If a double barrel name is used, use a space instead of a hypen");
                 valid = false;
             }
+            else
+            {
+                Last_Name_TextBox.BackColor = SystemColors.Window;
+            }
+
             if (!Globals.validAddress(Address_Line1_TextBox.Text))
             {
                 Address_Line1_TextBox.BackColor = Color.Salmon;
                 Error_ToolTip.SetToolTip(Address_Line1_TextBox, "Address Line 1 is invalid \n Check that it is filled in and not left empty");
                 valid = false;
             }
+            else
+            {
+                Address_Line1_TextBox.BackColor = SystemColors.Window;
+            }
+
             if (Address_Line2_TextBox.Text != "" && !Globals.validAddress(Address_Line2_TextBox.Text))
             {
                 Address_Line2_TextBox.BackColor = Color.Salmon;
                 Error_ToolTip.SetToolTip(Address_Line2_TextBox, "Address Line 2 is invalid \n Check that it is filled in and not left empty");
                 valid = false;
             }
+            else
+            {
+                Address_Line2_TextBox.BackColor = SystemColors.Window;
+            }
+
             if (!Globals.validAddress(Address_Line3_TextBox.Text))
             {
                 Address_Line3_TextBox.BackColor = Color.Salmon;
                 Error_ToolTip.SetToolTip(Address_Line3_TextBox, "Address Line 3 is invalid");
                 valid = false;
             }
+            else
+            {
+                Address_Line3_TextBox.BackColor = SystemColors.Window;
+            }
+
             if (!Globals.validPostCode(PostCode_TextBox.Text))
             {
                 PostCode_TextBox.BackColor = Color.Salmon;
                 Error_ToolTip.SetToolTip(PostCode_TextBox, "Postcode is invalid \n Make sure it is in the correct format");
                 valid = false;
             }
+            else
+            {
+                PostCode_TextBox.BackColor = SystemColors.Window;
+            }
+
             if (!Globals.validPhoneNumber(Phone_Number_TextBox.Text))
             {
                 Phone_Number_TextBox.BackColor = Color.Salmon;
                 Error_ToolTip.SetToolTip(Phone_Number_TextBox, "Phone number is invalid \n ensure that you put 0 in front of a UK number");
                 valid = false;
             }
+            else
+            {
+                Phone_Number_TextBox.BackColor = SystemColors.Window;
+            }
+
             if (!Globals.validEmail(Email_Address_TextBox.Text))
             {
                 Email_Address_TextBox.BackColor = Color.Salmon;
                 Error_ToolTip.SetToolTip(Email_Address_TextBox, "Email Address in invalid \n Ensure you have spelt it correctly");
                 valid = false;
             }
-            if(!Globals.validString(Username_TextBox.Text,10,10,false,true,false,true,false))
+            else
+            {
+                Email_Address_TextBox.BackColor = SystemColors.Window;
+            }
+
+            if (!Globals.validString(Username_TextBox.Text,10,10,false,true,false,true,false))
             {
                 Username_TextBox.BackColor = Color.Salmon;
                 Error_ToolTip.SetToolTip(Username_TextBox, "Username is invalid \n Ensure that it is 10 characters long");
                 valid = false;
             }
-            if(!Globals.validString(Department_TextBox.Text,20,1,false,false,false,true,false))
+            else
+            {
+                Username_TextBox.BackColor = SystemColors.Window;
+            }
+
+            if (!Globals.validString(Department_TextBox.Text,20,1,false,false,false,true,false))
             {
                 Department_TextBox.BackColor = Color.Salmon;
                 Error_ToolTip.SetToolTip(Department_TextBox, "Department name is invalid \n Ensure you have spelt it correctly");
                 valid = false;
             }
-            if(!Globals.validString(Role_TextBox.Text,20,1,false,false,false,true,false))
+            else
+            {
+                Department_TextBox.BackColor = SystemColors.Window;
+            }
+
+            if (!Globals.validString(Role_TextBox.Text,20,1,false,false,false,true,false))
             {
                 Role_TextBox.BackColor = Color.Salmon;
                 Error_ToolTip.SetToolTip(Role_TextBox, "Role name is invalid \n Ensure you have spelt it correctly");
                 valid = false;
             }
+            else
+            {
+                Role_TextBox.BackColor = SystemColors.Window;
+            }
+
             if (addMode || Password_TextBox.Text != "") //not checking when editing unless they're resetting their password
             {
                 if (!Globals.validPassword(Password_TextBox.Text))
@@ -222,11 +283,20 @@ namespace Year_14_CA_SSD
                     Error_ToolTip.SetToolTip(Password_TextBox, "Password does not meet the requirements \n Needs to be between 8 and 50 characters, \n Have mixed case, a digit and a special character \n Also cannot contain spaces");
                     valid = false;
                 }
+                else
+                {
+                    Password_TextBox.BackColor = SystemColors.Window;
+                }
+
                 if (Password_TextBox.Text != Retype_Password_TextBox.Text)
                 {
                     Retype_Password_TextBox.BackColor = Color.Salmon;
                     Error_ToolTip.SetToolTip(Retype_Password_TextBox, "Passwords do not match");
                     valid = false;
+                }
+                else
+                {
+                    Retype_Password_TextBox.BackColor = SystemColors.Window;
                 }
             }
             return valid;
