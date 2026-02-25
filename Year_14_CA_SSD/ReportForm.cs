@@ -38,7 +38,7 @@ namespace Year_14_CA_SSD
             }
             catch (Exception e)
             {
-                MessageBox.Show("an error occurred");
+                MessageBox.Show("An error occurred when creating the customer report", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
             finally
             {
@@ -63,7 +63,7 @@ namespace Year_14_CA_SSD
             }
             catch (Exception e)
             {
-                MessageBox.Show("an error occurred");
+                MessageBox.Show("An error occurred when creating the timed report", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
             finally
             {
@@ -102,7 +102,7 @@ namespace Year_14_CA_SSD
             {
                 if(!customerId.HasValue)
                 {
-                    MessageBox.Show("Customer has not been selected");
+                    MessageBox.Show("Customer has not been selected", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return;
                 }
                 Load_Customer_Report();

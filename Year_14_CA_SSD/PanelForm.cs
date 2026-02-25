@@ -255,7 +255,7 @@ namespace Year_14_CA_SSD
             Adding_Cars_Button.BackColor = SystemColors.ActiveBorder;
             Sidebar_FlowPanel.Controls.Clear();
             Fill_Sidebar_Filler();
-            MessageBox.Show("Not part of program");
+            MessageBox.Show("Not part of the program","Warning",MessageBoxButtons.OK,MessageBoxIcon.Warning);
         }
 
         private void Selling_Cars_Button_Click(object sender, EventArgs e)
@@ -267,7 +267,7 @@ namespace Year_14_CA_SSD
             Selling_Cars_Button.BackColor = SystemColors.ActiveBorder;
             Sidebar_FlowPanel.Controls.Clear();
             Fill_Sidebar_Filler();
-            MessageBox.Show("Not part of program");
+            MessageBox.Show("Not part of the program", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
         }
 
         void Reset_Taskbar_Highlights()
@@ -317,7 +317,7 @@ namespace Year_14_CA_SSD
             }
             else
             {
-                MessageBox.Show("Please Sign In");
+                MessageBox.Show("You must be signed in","Warning",MessageBoxButtons.OK,MessageBoxIcon.Warning);
             }
         }
 
@@ -325,7 +325,7 @@ namespace Year_14_CA_SSD
         {
             if (!Globals.signedIn)
             {
-                MessageBox.Show("Please Sign In");
+                MessageBox.Show("You must be signed in","Warning",MessageBoxButtons.OK,MessageBoxIcon.Warning);
                 return;
             }
             Clear_To_HomeScreen();
@@ -376,7 +376,7 @@ namespace Year_14_CA_SSD
             }
             else
             {
-                MessageBox.Show("Please Sign In");
+                MessageBox.Show("You must be signed in","Warning",MessageBoxButtons.OK,MessageBoxIcon.Warning);
             }
         }
 
@@ -506,7 +506,7 @@ namespace Year_14_CA_SSD
             }
             else
             {
-                MessageBox.Show("Please Sign In");
+                MessageBox.Show("You must be signed in","Warning",MessageBoxButtons.OK,MessageBoxIcon.Warning);
             }
         }
 
@@ -522,7 +522,7 @@ namespace Year_14_CA_SSD
             else
             {
                 Clear_To_HomeScreen();
-                MessageBox.Show("Needs Manager access");
+                MessageBox.Show("Needs Manager access", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
         protected override bool ProcessCmdKey(ref Message msg, Keys keyData) 

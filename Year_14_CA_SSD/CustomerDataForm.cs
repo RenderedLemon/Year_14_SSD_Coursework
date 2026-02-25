@@ -117,7 +117,7 @@ namespace Year_14_CA_SSD
                 int id = Convert.ToInt32(customers[displayedIndexes[ListViewCustomers.SelectedItems[0].Index]][0]);
                 if (ListViewCustomers.SelectedItems[0].ForeColor == Color.DarkGray)
                 {
-                    MessageBox.Show("Customer is archived, so they cannot be edited");
+                    MessageBox.Show("Customer is archived, so they cannot be edited", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning );
                     return;
                 }
                 if(AddCustomer != null)
@@ -132,18 +132,18 @@ namespace Year_14_CA_SSD
             Reset_Labels();
             if (ListViewCustomers.SelectedItems.Count != 1)
             {
-                MessageBox.Show("One customer must be selected");
+                MessageBox.Show("One customer must be selected", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
             if (ListViewCustomers.SelectedItems[0].ForeColor == Color.DarkGray)
             {
-                MessageBox.Show("Customer is archived, so they cannot be deleted");
+                MessageBox.Show("Customer is archived, so they cannot be deleted", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
             int id = Convert.ToInt32(customers[displayedIndexes[ListViewCustomers.SelectedItems[0].Index]][0]);
             if(!Can_Delete(id))
             {
-                MessageBox.Show("Customer cannot be deleted, please archive instead");
+                MessageBox.Show("Customer cannot be deleted, please archive instead", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
             ConfirmationForm deleteConfirm = new ConfirmationForm() { text = "Warning: Deleting is a permanent action \n Only continue if you are certain" };
@@ -153,7 +153,7 @@ namespace Year_14_CA_SSD
             {
                 if (!SQL_Operation.DeleteEntry(id, "CustomerId", "CustomerTable"))
                 {
-                    MessageBox.Show("And error occured");
+                    MessageBox.Show("An error occured when deleting the customer", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return;
                 }
                 Refresh_Page();
@@ -184,14 +184,14 @@ namespace Year_14_CA_SSD
             int filterIndex = Get_Column_Index(Filter_ComboBox.Text);
             if(filterIndex == -1)
             {
-                MessageBox.Show("Filter not selected");
+                MessageBox.Show("Filter not selected", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
             displayedIndexes.Clear();
             for (int i = 0; i < customers.Count;i++)
             {
                 string[] customer = customers[i];
-                if(customer[filterIndex].Contains(Filter_TextBox.Text))
+                if(customer[filterIndex].ToLower().Contains(Filter_TextBox.Text.ToLower()))
                 {
                     displayedIndexes.Add(i);
                 }
@@ -286,7 +286,7 @@ namespace Year_14_CA_SSD
                 }
                 catch (Exception e)
                 {
-                    MessageBox.Show("An error occured");
+                    MessageBox.Show("An error occured when loading customers", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
         }
@@ -361,23 +361,23 @@ namespace Year_14_CA_SSD
             Reset_Labels();
             if (!Globals.isManager)
             {
-                MessageBox.Show("Needs manager approval");
+                MessageBox.Show("Needs manager approval", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
             if(ListViewCustomers.SelectedItems.Count != 1)
             {
-                MessageBox.Show("One customer must be selected");
+                MessageBox.Show("One customer must be selected", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
             if (ListViewCustomers.SelectedItems[0].ForeColor == Color.DarkGray)
             {
-                MessageBox.Show("Customer is already archived");
+                MessageBox.Show("Customer is already archived", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
             int id = Convert.ToInt32(customers[displayedIndexes[ListViewCustomers.SelectedItems[0].Index]][0]);
             if(!Can_Archive(id))
             {
-                MessageBox.Show("Customer can't be archived");
+                MessageBox.Show("Customer can't be archived", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
             ConfirmationForm archiveConfirm = new ConfirmationForm() { text = "Warning: Archiving is a permanent action \n Only continue if you are certain" };
@@ -387,7 +387,7 @@ namespace Year_14_CA_SSD
             {
                 if (!SQL_Operation.UpdateEntryVariable(id, "CustomerId", "Archived", "True", "CustomerTable"))
                 {
-                    MessageBox.Show("An error ocurred");
+                    MessageBox.Show("An error ocurred when archiving the customer", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
                 else
                 {

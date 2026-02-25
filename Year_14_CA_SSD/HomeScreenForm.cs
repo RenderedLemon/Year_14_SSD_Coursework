@@ -94,7 +94,7 @@ namespace Year_14_CA_SSD
                 }
                 catch (SqlException e)
                 {
-                    MessageBox.Show("An error occured");
+                    MessageBox.Show("An error occured when looking at car returns", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     Hide_Car_Return_Message();
                     return;
                 }

@@ -245,7 +245,7 @@ namespace Year_14_CA_SSD
                 }
                 catch (SqlException e)
                 {
-                    MessageBox.Show("An error occured");
+                    MessageBox.Show("An error occured when retriving car events", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return null;
                 }
             }
@@ -277,7 +277,7 @@ namespace Year_14_CA_SSD
                 }
                 catch (SqlException e)
                 {
-                    MessageBox.Show("An error occured");
+                    MessageBox.Show("An error occured getting car events", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return null;
                 }
             }
@@ -450,7 +450,7 @@ namespace Year_14_CA_SSD
             }
             catch
             {
-                MessageBox.Show("Car not selected");
+                MessageBox.Show("Car not selected", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -497,7 +497,7 @@ namespace Year_14_CA_SSD
             catch
             {
                 Car_Tool_Tip.RemoveAll();
-                MessageBox.Show("An error occured when reading car information");
+                MessageBox.Show("An error occured when reading car information", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 Reset_Labels();
             }
         }

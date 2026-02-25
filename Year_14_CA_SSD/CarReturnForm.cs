@@ -195,7 +195,7 @@ namespace Year_14_CA_SSD
             catch
             {
                 Car_Tool_Tip.RemoveAll();
-                MessageBox.Show("Error in reading car data");
+                MessageBox.Show("Error in reading car data", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 CarId = null;
                 Car_TextBox.Text = "";
                 Registration_Label.Text = "";
@@ -233,7 +233,7 @@ namespace Year_14_CA_SSD
                 }
                 catch (SqlException e)
                 {
-                    MessageBox.Show("An error occured");
+                    MessageBox.Show("An error occured when loading test drive data", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return;
                 }
             }
@@ -399,12 +399,12 @@ namespace Year_14_CA_SSD
         {
             if(CarId == null)
             {
-                MessageBox.Show("Car must be picked");
+                MessageBox.Show("Car must be picked", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
             if(Length_ComboBox.Text == "")
             {
-                MessageBox.Show("Length must be picked");
+                MessageBox.Show("Length must be picked", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
             DateTime startDate = (DateTime)Get_Start_Date();
@@ -436,12 +436,12 @@ namespace Year_14_CA_SSD
                 }
                 catch (SqlException e)
                 {
-                    MessageBox.Show("An error occured");
+                    MessageBox.Show("An error occured when looking for the test drive", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return;
                 }
                 catch (Exception e)
                 {
-                    MessageBox.Show("Test Drive cannot be found");
+                    MessageBox.Show("Test Drive cannot be found", "Notice", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
                 }
                 
@@ -454,12 +454,12 @@ namespace Year_14_CA_SSD
         {
             if (TestDriveId == null)
             {
-                MessageBox.Show("Test Drive hasn't been found");
+                MessageBox.Show("Test Drive hasn't been found yet", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
             if(!Car_Returned_CheckBox.Checked)
             {
-                MessageBox.Show("Car has not been marked as returned");
+                MessageBox.Show("Car has not been marked as returned", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
             try
@@ -468,20 +468,20 @@ namespace Year_14_CA_SSD
                 string[] carValues = { Mileage_NumericUpDown.Value.ToString(), Convert.ToString(!Cleaned_CheckBox.Checked), Convert.ToString(!Inspected_CheckBox.Checked) };
                 if(!SQL_Operation.UpdateEntryVariables((int)CarId, "CarId",carColumns , carValues, "CarTable"))
                 {
-                    MessageBox.Show("An error occured when updating the car database");
+                    MessageBox.Show("An error occured when updating the car database", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return;
                 }
                 string[] testColumns = { "HasBeenReturned", "ReturnedDamaged" };
                 string[] testValues = { Car_Returned_CheckBox.Checked.ToString(), Convert.ToString(Car_Damaged_CheckBox.Checked) };
                 if (!SQL_Operation.UpdateEntryVariables((int)TestDriveId, "TestDriveId",testColumns,testValues,"TestDriveTable"))
                 {
-                    MessageBox.Show("An error occured when updating the test drive database");
+                    MessageBox.Show("An error occured when updating the test drive database", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return;
                 }
             }
             catch
             {
-                MessageBox.Show("An error occured");
+                MessageBox.Show("An unkown error occured", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 
@@ -537,7 +537,7 @@ namespace Year_14_CA_SSD
             string[] paymentValues = { DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"), CustomerId.ToString(), amount.ToString("F"), "Fee",description, "False", "False" };
             if (!SQL_Operation.CreateEntry(paymentValues, "PaymentTable"))
             {
-                MessageBox.Show("An error occurred");
+                MessageBox.Show("An error occurred when creating the payment", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 

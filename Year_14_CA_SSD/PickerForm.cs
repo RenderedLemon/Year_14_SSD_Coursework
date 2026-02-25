@@ -85,7 +85,7 @@ namespace Year_14_CA_SSD
                 }
                 catch (Exception e)
                 {
-                    MessageBox.Show("An error occured");
+                    MessageBox.Show("An error occured when loading customers", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
         }
@@ -120,7 +120,7 @@ namespace Year_14_CA_SSD
                 }
                 catch (Exception e)
                 {
-                    MessageBox.Show("An error occured");
+                    MessageBox.Show("An error occured when loading employees", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
         }
@@ -154,7 +154,7 @@ namespace Year_14_CA_SSD
                 }
                 catch (Exception e)
                 {
-                    MessageBox.Show("An error occured when loading the Car Database");
+                    MessageBox.Show("An error occured when loading the cars", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
         }
@@ -177,7 +177,7 @@ namespace Year_14_CA_SSD
             }
             else
             {
-                MessageBox.Show("Unknown table");
+                MessageBox.Show("Unknown table", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 this.Close();
             }
         }
@@ -199,7 +199,7 @@ namespace Year_14_CA_SSD
             }
             else
             {
-                MessageBox.Show("Nothing is selected");
+                MessageBox.Show("Nothing is selected", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }    
         }
 
@@ -238,7 +238,7 @@ namespace Year_14_CA_SSD
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Error");
+                MessageBox.Show("Unkown error occured", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
         void Change_Filter_Label()
@@ -268,7 +268,7 @@ namespace Year_14_CA_SSD
                 }
                 else
                 {
-                    MessageBox.Show("Error");
+                    MessageBox.Show("An unkown error occured", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
             else if (Table == "Employees")
@@ -295,7 +295,7 @@ namespace Year_14_CA_SSD
                 }
                 else
                 {
-                    MessageBox.Show("Error");
+                    MessageBox.Show("An unkown error occured", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
             else if (Table == "Cars")
@@ -322,12 +322,12 @@ namespace Year_14_CA_SSD
                 }
                 else
                 {
-                    MessageBox.Show("Error");
+                    MessageBox.Show("An unkown error occured", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
             else
             {
-                MessageBox.Show("Unknown Table");
+                MessageBox.Show("Unknown Table", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 

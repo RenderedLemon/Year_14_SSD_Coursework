@@ -274,7 +274,7 @@ namespace Year_14_CA_SSD
             }
             catch
             {
-                MessageBox.Show("An error ocurred");
+                MessageBox.Show("An error ocurred when adding a customer", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
         void Update_Customer()
@@ -290,7 +290,7 @@ namespace Year_14_CA_SSD
             }
             catch
             {
-                MessageBox.Show("An error occured updating the customer");
+                MessageBox.Show("An error occured updating the customer", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
         void Load_Customer_Data()
@@ -325,7 +325,7 @@ namespace Year_14_CA_SSD
             }
             catch (Exception e)
             {
-                MessageBox.Show("An error occurred when fetching user data");
+                MessageBox.Show("An error occurred when fetching user data", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
 
         }
@@ -408,7 +408,7 @@ namespace Year_14_CA_SSD
             Verified_License_CheckBox.CheckedChanged -= new EventHandler(Verified_License_CheckBox_CheckedChanged);
             if(!Globals.isManager)
             {
-                MessageBox.Show("Needs manager approval");
+                MessageBox.Show("Needs manager approval", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 Verified_License_CheckBox.Checked = !Verified_License_CheckBox.Checked;
             }
             Verified_License_CheckBox.CheckedChanged += new EventHandler(Verified_License_CheckBox_CheckedChanged);
@@ -421,7 +421,7 @@ namespace Year_14_CA_SSD
             Previous_Customer_CheckBox.CheckedChanged -= new EventHandler(Previous_Customer_CheckBox_CheckedChanged);
             if (!Globals.isManager)
             {
-                MessageBox.Show("Needs manager approval");
+                MessageBox.Show("Needs manager approval", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 Previous_Customer_CheckBox.Checked = !Previous_Customer_CheckBox.Checked;
             }
             Previous_Customer_CheckBox.CheckedChanged += new EventHandler(Previous_Customer_CheckBox_CheckedChanged);
@@ -509,7 +509,7 @@ namespace Year_14_CA_SSD
             Damaged_Vehicle_CheckBox.CheckedChanged -= new EventHandler(Damaged_Vehicle_CheckBox_CheckedChanged);
             if (!Globals.isManager)
             {
-                MessageBox.Show("Needs manager approval");
+                MessageBox.Show("Needs manager approval", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 Damaged_Vehicle_CheckBox.Checked = !Damaged_Vehicle_CheckBox.Checked;
             }
             Damaged_Vehicle_CheckBox.CheckedChanged += new EventHandler(Damaged_Vehicle_CheckBox_CheckedChanged);

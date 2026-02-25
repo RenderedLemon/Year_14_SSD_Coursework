@@ -235,7 +235,7 @@ namespace Year_14_CA_SSD
             catch
             {
                 Car_Tool_Tip.RemoveAll();
-                MessageBox.Show("Error in reading car data");
+                MessageBox.Show("Error in reading car data", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 CarId = null;
                 Car_TextBox.Text = "";
                 Reg_Label.Text = "";
@@ -292,7 +292,7 @@ namespace Year_14_CA_SSD
             }
             catch (Exception e)
             {
-                MessageBox.Show("An error occured");
+                MessageBox.Show("An unkown error occured when reading the test drive data", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
         void Add_Blocked_Times(DateTime startTime, DateTime endTime,int carUnavailabiltyId)
@@ -404,7 +404,7 @@ namespace Year_14_CA_SSD
             }
             else
             {
-                MessageBox.Show("Weekend test drive must start on friday");
+                MessageBox.Show("Weekend test drive must start on Friday", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 Length_ComboBox.Text = "";
                 Length_ComboBox.SelectedItem = null;
                 Length_ComboBox.SelectedIndex = 0;
@@ -415,17 +415,17 @@ namespace Year_14_CA_SSD
         {
             if(!CustomerId.HasValue && Previous_Customer_CheckBox.Checked)
             {
-                MessageBox.Show("Must select a customer first");
+                MessageBox.Show("Must select a customer first", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 Previous_Customer_CheckBox.Checked = false;
             }
             if (!Globals.isManager && Previous_Customer_CheckBox.Checked)
             {
-                MessageBox.Show("Needs Manager Approval");
+                MessageBox.Show("Needs Manager Approval", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 Previous_Customer_CheckBox.Checked = false;
             }
             if(!Is_Previous_Customer(CustomerId.Value) && Previous_Customer_CheckBox.Checked)
             {
-                MessageBox.Show("Customer must be a previous customer");
+                MessageBox.Show("Customer must be a previous customer", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 Previous_Customer_CheckBox.Checked = false;
             }
             Display_Price();
@@ -536,7 +536,7 @@ namespace Year_14_CA_SSD
             try
             {
                 DateTime startTime = (DateTime) Get_Start_Date();
-                string[] values = { startTime.ToString("yyyy-MM-dd HH:mm:ss"), CustomerId.ToString(), Calculate_Discounted_Price().ToString(), "Payment", "Paying for test drive","False","False"};
+                string[] values = { DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"), CustomerId.ToString(), Calculate_Discounted_Price().ToString(), "Payment", "Paying for test drive","False","False"};
                 int? id = SQL_Operation.CreateEntryReturnId(values, "PaymentTable", "PaymentId");
                 if(id.HasValue)
                 {
@@ -555,27 +555,27 @@ namespace Year_14_CA_SSD
             {
                 if (CustomerId == null)
                 {
-                    MessageBox.Show("A customer must be selected");
+                    MessageBox.Show("A customer must be selected","Error",MessageBoxButtons.OK,MessageBoxIcon.Error);
                     return;
                 }
                 if (CarId == null)
                 {
-                    MessageBox.Show("A car must be selected");
+                    MessageBox.Show("A car must be selected", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return;
                 }
                 if(EmployeeId == null && Employee_Accom.Checked)
                 {
-                    MessageBox.Show("An employee must be selected");
+                    MessageBox.Show("An employee must be selected", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return;
                 }
                 if(Length_ComboBox.Text == "")
                 {
-                    MessageBox.Show("A test drive length must be selected");
+                    MessageBox.Show("A test drive length must be selected", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return;
                 }
                 if(Start_Time_ComboBox.Text == "")
                 {
-                    MessageBox.Show("A time must be selected");
+                    MessageBox.Show("A time must be selected", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return;
                 }
                 if(Customer_Invalid())
@@ -585,19 +585,19 @@ namespace Year_14_CA_SSD
                 DateTime[][] unavailabiltyForDay = Get_Unavailabilty_For_Day();
                 if (Time_Is_Unavailable((DateTime)Get_Start_Date(), (DateTime)Get_End_Date() ,unavailabiltyForDay))
                 {
-                    MessageBox.Show("Time is Unavailabile");
+                    MessageBox.Show("Time is Unavailabile", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return;
                 }
                 DateTime[][] employeeAvailabilty = Get_Employee_Unavailabilty((int)EmployeeId);
                 if (Time_Is_Unavailable((DateTime)Get_Start_Date(),(DateTime)Get_End_Date(),employeeAvailabilty,false))
                 {
-                    MessageBox.Show("Employee is unavailable");
+                    MessageBox.Show("Employee is unavailable", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return;
                 }
                 DateTime[][] customerAvailabilty = Get_Customer_Unavailabilty(CustomerId.Value);
                 if(Time_Is_Unavailable((DateTime)Get_Start_Date(),(DateTime)Get_End_Date(),customerAvailabilty,false))
                 {
-                    MessageBox.Show("Customer is unavailable");
+                    MessageBox.Show("Customer is unavailable", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return;
                 }
                 int? CarUnavailabityId = Create_Car_Unavailabilty();
@@ -657,7 +657,7 @@ namespace Year_14_CA_SSD
             }
             catch
             {
-                MessageBox.Show("An error occurred in creating the test drive");
+                MessageBox.Show("An error occurred in creating the test drive", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
         bool Customer_Invalid()
@@ -676,25 +676,25 @@ namespace Year_14_CA_SSD
 
             if(age < Globals.settings.MinTestDriveAge) 
             {
-                MessageBox.Show($"Customer is aged {age} which is below the minimum age for a test drive ({Globals.settings.MinTestDriveAge})"); 
+                MessageBox.Show($"Customer is aged {age} which is below the minimum age for a test drive ({Globals.settings.MinTestDriveAge})", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error); 
                 return true;
             }
             bool verifiedLicense = Convert.ToBoolean(customer[14]);
             if(!verifiedLicense)
             {
-                MessageBox.Show("Customer's license has not been verified");
+                MessageBox.Show("Customer's license has not been verified", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return true;
             }
             DateTime expiryDate = Convert.ToDateTime(customer[13]);
             if(expiryDate < Get_Start_Date().Value.AddDays(Globals.settings.LicenseExpiryAdvance.TotalDays))
             {
-                MessageBox.Show("Customer's license is too close to expiry, please renew it");
+                MessageBox.Show("Customer's license has either expired or is too close to expiry, please renew it", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return true;
             }
             bool damagedVehicle = Convert.ToBoolean(customer[16]);
             if(damagedVehicle && !Globals.isManager)
             {
-                MessageBox.Show("Customer has previously damaged a vehicle. \nManager permission is required to book a test drive with this customer");
+                MessageBox.Show("Customer has previously damaged a vehicle. \nManager permission is required to book a test drive with this customer", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return true;
             }
             return false;
@@ -724,7 +724,7 @@ namespace Year_14_CA_SSD
                     DateTime endTime = (DateTime)Get_End_Date();
                     if (Time_Is_Unavailable(startTime, endTime, unavailabiltyForDay,false))
                     {
-                        MessageBox.Show("Employee is unavailable");
+                        MessageBox.Show("Employee is unavailable", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                         return;
                     }
                     if (!SQL_Operation.UpdateEntryVariable(TestDriveId, "TestDriveId", "EmployeeId", EmployeeId.ToString(), "TestDriveTable"))
@@ -735,7 +735,7 @@ namespace Year_14_CA_SSD
             }
             catch
             {
-                MessageBox.Show("An error occured in changing employee");
+                MessageBox.Show("An error occured in changing employee", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 
@@ -752,13 +752,13 @@ namespace Year_14_CA_SSD
                 DateTime endTime = (DateTime)Get_End_Date();
                 if (Time_Is_Unavailable(startTime,endTime, unavailabiltyForDay))
                 {
-                    MessageBox.Show("Time is unavailable");
+                    MessageBox.Show("Time is unavailable", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return;
                 }
                 DateTime[][] customerAvailabilty = Get_Reduced_Customer_Availabilty(CustomerId.Value,TestDriveId);
                 if(Time_Is_Unavailable(startTime,endTime,customerAvailabilty,false))
                 {
-                    MessageBox.Show("Customer is unavailable for selected time");
+                    MessageBox.Show("Customer is unavailable for selected time", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
                 string[] values = { startTime.ToString("yyyy-MM-dd HH:mm:ss"), endTime.ToString("yyyy-MM-dd HH:mm:ss") };
                 string[] columns = { "StartTime", "EndTime" };
@@ -770,7 +770,7 @@ namespace Year_14_CA_SSD
             }
             catch
             {
-                MessageBox.Show("An error occured in changing the times");
+                MessageBox.Show("An error occured in changing the times", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
             if (HomeScreen != null)
@@ -809,7 +809,7 @@ namespace Year_14_CA_SSD
                 }
                 catch (Exception e)
                 {
-                    MessageBox.Show("An error occured");
+                    MessageBox.Show("An error occured", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
             return employeeUnavailabilties.ToArray();
@@ -843,7 +843,7 @@ namespace Year_14_CA_SSD
                 }
                 catch (Exception e)
                 {
-                    MessageBox.Show("An error occured");
+                    MessageBox.Show("An error occured", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
             return employeeUnavailabilties.ToArray();
@@ -877,7 +877,7 @@ namespace Year_14_CA_SSD
                 }
                 catch (Exception e)
                 {
-                    MessageBox.Show("An error occured");
+                    MessageBox.Show("An error occured", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
             return employeeUnavailabilties.ToArray();
@@ -911,7 +911,7 @@ namespace Year_14_CA_SSD
                 }
                 catch (Exception e)
                 {
-                    MessageBox.Show("An error occured");
+                    MessageBox.Show("An error occured", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
             return employeeUnavailabilties.ToArray();
@@ -949,7 +949,7 @@ namespace Year_14_CA_SSD
             }
             catch
             {
-                MessageBox.Show("Error");
+                MessageBox.Show("An unkown error occured", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return 0;
             }
         }
@@ -1070,7 +1070,7 @@ namespace Year_14_CA_SSD
                 }
                 catch (SqlException e)
                 {
-                    MessageBox.Show("An error occured");
+                    MessageBox.Show("An error occured when fetching car availabilty", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return null;
                 }
             }
@@ -1102,7 +1102,7 @@ namespace Year_14_CA_SSD
                 }
                 catch (SqlException e)
                 {
-                    MessageBox.Show("An error occured");
+                    MessageBox.Show("An error occured when fetching car availabilty", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return null;
                 }
             }
@@ -1166,7 +1166,7 @@ namespace Year_14_CA_SSD
             Display_Possible_Times();
             if (Length_ComboBox.Text == "Weekend" && Get_Start_Date().Value.DayOfWeek != DayOfWeek.Friday)
             {
-                MessageBox.Show("Weekend test drive must start on friday");
+                MessageBox.Show("Weekend test drive must start on friday", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 Length_ComboBox.Text = "";
                 Length_ComboBox.SelectedItem = null;
                 Length_ComboBox.SelectedIndex = 0;
@@ -1195,7 +1195,7 @@ namespace Year_14_CA_SSD
                 }
                 catch
                 {
-                    MessageBox.Show("No customer selected");
+                    MessageBox.Show("No customer selected", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
                 finally
                 {
@@ -1205,7 +1205,7 @@ namespace Year_14_CA_SSD
             }
             else
             {
-                MessageBox.Show("Customer cannot be changed, cancel booking instead");
+                MessageBox.Show("Customer cannot be changed, cancel booking instead", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -1229,7 +1229,7 @@ namespace Year_14_CA_SSD
             }
             catch
             {
-                MessageBox.Show("No customer selected");
+                MessageBox.Show("No customer selected", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
             finally
             {
@@ -1260,7 +1260,7 @@ namespace Year_14_CA_SSD
                 }
                 catch
                 {
-                    MessageBox.Show("No car selected");
+                    MessageBox.Show("No car selected", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
                 finally
                 {
@@ -1270,7 +1270,7 @@ namespace Year_14_CA_SSD
             }
             else
             {
-                MessageBox.Show("Car cannot be changed, cancel booking instead");
+                MessageBox.Show("Car cannot be changed, cancel booking instead", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -1339,7 +1339,7 @@ namespace Year_14_CA_SSD
         {
             if (!AddMode)
             {
-                MessageBox.Show("Length cannot be changed, create a new booking instead");
+                MessageBox.Show("Length cannot be changed, create a new booking instead", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 Length_ComboBox.Enabled = false;
             }
         }

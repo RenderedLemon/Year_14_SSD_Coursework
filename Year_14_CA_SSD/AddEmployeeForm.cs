@@ -73,7 +73,7 @@ namespace Year_14_CA_SSD
             }
             catch
             {
-                MessageBox.Show("An error ocurred");
+                MessageBox.Show("An error ocurred when adding the employee", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
         void Update_Employee()
@@ -100,7 +100,7 @@ namespace Year_14_CA_SSD
             }
             catch
             {
-                MessageBox.Show("An error occured updating the employee");
+                MessageBox.Show("An error occured updating the employee", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
         void Load_Employee_Data()
@@ -135,7 +135,7 @@ namespace Year_14_CA_SSD
             }
             catch (Exception e)
             {
-                MessageBox.Show("An error occurred when fetching user data");
+                MessageBox.Show("An error occurred when fetching user data", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
 
         }
@@ -315,12 +315,12 @@ namespace Year_14_CA_SSD
             string username;
             if(First_Name_TextBox.Text == "")
             {
-                MessageBox.Show("Please fill in your first name");
+                MessageBox.Show("Please fill in your first name", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
             if(Last_Name_TextBox.Text == "")
             {
-                MessageBox.Show("Please fill in your last name");
+                MessageBox.Show("Please fill in your last name", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
             Random rd = new Random();
             username = First_Name_TextBox.Text.ToUpper().Substring(0, 2) + Last_Name_TextBox.Text.ToUpper().Substring(0, 5) + rd.Next(100, 1000).ToString();
@@ -483,7 +483,7 @@ namespace Year_14_CA_SSD
             if(ownAccount)
             {
                 Manager_Access_CheckBox.Checked = !Manager_Access_CheckBox.Checked;
-                MessageBox.Show("Cannot edit manager access for own account");
+                MessageBox.Show("Cannot edit manager access for own account", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
             Manager_Access_CheckBox.CheckedChanged += new EventHandler(Manager_Access_CheckBox_CheckedChanged);
 

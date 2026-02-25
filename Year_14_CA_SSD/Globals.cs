@@ -597,6 +597,10 @@ namespace Year_14_CA_SSD
             {
                 return false;
             }
+            if (localAddress[0] == '.' || localAddress[localAddress.Length - 1] == '.') //hypen can't be first of last letter of a dns label
+            {
+                return false;
+            }
             Regex validCharactersRg = new Regex("[!#$%&'*+\\-/=?^_`{|}~A-Za-z0-9.]+");
             if(validCharactersRg.Match(localAddress).Value != localAddress) //checking the entire address follows the regex statement
             {

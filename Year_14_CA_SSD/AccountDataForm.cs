@@ -93,7 +93,7 @@ namespace Year_14_CA_SSD
             }
             if(!SQL_Operation.UpdateEntryVariable(Globals.loginId.Value, "EmployeeId", "Password", New_Password_TextBox.Text, "EmployeeTable"))
             {
-                MessageBox.Show("An error occured ");
+                MessageBox.Show("An error occured when resetting password", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
             New_Password_TextBox.Text = "";

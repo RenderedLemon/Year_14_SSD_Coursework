@@ -146,7 +146,7 @@ namespace Year_14_CA_SSD
                 }
                 catch (SqlException e)
                 {
-                    MessageBox.Show("An error occured when loading the customers");
+                    MessageBox.Show("An error occured when loading the customers", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
         }
@@ -283,7 +283,7 @@ namespace Year_14_CA_SSD
                 }
                 catch (Exception e)
                 {
-                    MessageBox.Show("An error occured");
+                    MessageBox.Show("An error occured when loading employee availabilty", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
             return employeeUnavailabilties.ToArray();
@@ -380,14 +380,14 @@ namespace Year_14_CA_SSD
             int filterIndex = Get_Employee_Column_Index(Search_ComboBox.Text);
             if (filterIndex == -1)
             {
-                MessageBox.Show("Filter not selected");
+                MessageBox.Show("Filter not selected", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
             displayedIndexes.Clear();
             for (int i = 0; i < employees.Count; i++)
             {
                 string[] customer = employees[i];
-                if (customer[filterIndex].Contains(Search_TextBox.Text))
+                if (customer[filterIndex].ToLower().Contains(Search_TextBox.Text.ToLower()))
                 {
                     displayedIndexes.Add(i);
                 }
@@ -415,7 +415,7 @@ namespace Year_14_CA_SSD
                 int id = Convert.ToInt32(employees[displayedIndexes[Employee_ListView.SelectedItems[0].Index]][0]);
                 if (Employee_ListView.SelectedItems[0].ForeColor == Color.DarkGray)
                 {
-                    MessageBox.Show("Employee is archived, and so cannot be deleted");
+                    MessageBox.Show("Employee is archived, and so cannot be deleted", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
                 }
                 if (Employee_Can_Be_Deleted(id))
@@ -427,7 +427,7 @@ namespace Year_14_CA_SSD
                     {
                         if (!SQL_Operation.DeleteEntry(id, "EmployeeId", "EmployeeTable"))
                         {
-                            MessageBox.Show("And error occured");
+                            MessageBox.Show("An error occured when deleting the employee", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                         }
                         else
                         {
@@ -437,7 +437,7 @@ namespace Year_14_CA_SSD
                 }
                 else
                 {
-                    MessageBox.Show("Employee cannot be deleted, please archive instead");
+                    MessageBox.Show("Employee cannot be deleted, please archive instead", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 }
             }
         }
@@ -503,18 +503,18 @@ namespace Year_14_CA_SSD
             Reset_Labels();
             if (Employee_ListView.SelectedItems.Count != 1)
             {
-                MessageBox.Show("No employee was selected");
+                MessageBox.Show("No employee was selected", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
             int id = Convert.ToInt32(employees[displayedIndexes[Employee_ListView.SelectedItems[0].Index]][0]);
             if (Employee_ListView.SelectedItems[0].ForeColor == Color.DarkGray)
             {
-                MessageBox.Show("Employee is already archived");
+                MessageBox.Show("Employee is already archived", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
             if (!Employee_Can_Be_Archived(id))
             {
-                MessageBox.Show("Employee cannot be archived");
+                MessageBox.Show("Employee cannot be archived", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
             ConfirmationForm archiveConfirm = new ConfirmationForm() { text = "Warning: Archiving is a permanent action \n Only continue if you are certain" };
@@ -524,7 +524,7 @@ namespace Year_14_CA_SSD
             {
                 if (!SQL_Operation.UpdateEntryVariable(id, "EmployeeId", "Archived", "True", "EmployeeTable"))
                 {
-                    MessageBox.Show("An error ocurred");
+                    MessageBox.Show("An error ocurred when archiving the employee", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
                 else
                 {
@@ -558,7 +558,7 @@ namespace Year_14_CA_SSD
             {
                 if (Employee_ListView.SelectedItems[0].ForeColor == Color.DarkGray)
                 {
-                    MessageBox.Show("Employee is archived and so cannot be edited");
+                    MessageBox.Show("Employee is archived and so cannot be edited", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
                 }
                 int id = Convert.ToInt32(employees[displayedIndexes[Employee_ListView.SelectedItems[0].Index]][0]);

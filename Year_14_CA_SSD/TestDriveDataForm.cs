@@ -90,7 +90,7 @@ namespace Year_14_CA_SSD
                 }
                 catch (SqlException e)
                 {
-                    MessageBox.Show("An error occured when loading the test drives");
+                    MessageBox.Show("An error occured when loading the test drives", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
         }
@@ -129,7 +129,7 @@ namespace Year_14_CA_SSD
                 }
                 catch (SqlException e)
                 {
-                    MessageBox.Show("An error occured when loading the customers");
+                    MessageBox.Show("An error occured when loading the customers", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
         }
@@ -158,7 +158,7 @@ namespace Year_14_CA_SSD
                 }
                 catch (SqlException e)
                 {
-                    MessageBox.Show("An error occured when loading the customers");
+                    MessageBox.Show("An error occured when loading the customers", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
         }
@@ -187,7 +187,7 @@ namespace Year_14_CA_SSD
                 }
                 catch (SqlException e)
                 {
-                    MessageBox.Show("An error occured when loading the customers");
+                    MessageBox.Show("An error occured when loading the customers", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
         }
@@ -216,7 +216,7 @@ namespace Year_14_CA_SSD
                 }
                 catch (SqlException e)
                 {
-                    MessageBox.Show("An error occured when loading the customers");
+                    MessageBox.Show("An error occured when loading the customers", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
         }
@@ -378,7 +378,7 @@ namespace Year_14_CA_SSD
             }
             catch
             {
-                MessageBox.Show("An error occurred when reading the test drive type table");
+                MessageBox.Show("An error occurred when reading the test drive type table", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return null;
             }
         }
@@ -424,7 +424,7 @@ namespace Year_14_CA_SSD
             Reset_Labels();
             if (Test_Drives_ListView.SelectedItems.Count != 1)
             {
-                MessageBox.Show("A test drive must be selected");
+                MessageBox.Show("A test drive must be selected", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
             string[] testDrive = testDrives[displayedIndexes[Test_Drives_ListView.SelectedItems[0].Index]];
@@ -433,13 +433,13 @@ namespace Year_14_CA_SSD
 
             if (!Globals.timeIsInFuture(startTime))
             {
-                MessageBox.Show("Test drive has already started, cannot be edited");
+                MessageBox.Show("Test drive has already started, cannot be edited", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
             if(Convert.ToBoolean(testDrive[Get_TestDrive_Column_Index("IsCancelled")]))
             {
-                MessageBox.Show("Can't edit a cancelled test drive");
+                MessageBox.Show("Can't edit a cancelled test drive", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
@@ -467,20 +467,20 @@ namespace Year_14_CA_SSD
             Reset_Labels();
             if (Test_Drives_ListView.SelectedItems.Count != 1)
             {
-                MessageBox.Show("No entry selected");
+                MessageBox.Show("No entry selected", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
 
             int id = Convert.ToInt32(testDrives[displayedIndexes[Test_Drives_ListView.SelectedItems[0].Index]][0]);
 
             if (!Can_Be_Cancelled(id))
             {
-                MessageBox.Show("Test Drive cannot be cancelled");
+                MessageBox.Show("Test Drive cannot be cancelled", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 
             if (!SQL_Operation.UpdateEntryVariable(id, "TestDriveId", "IsCanceled", "True", "TestDriveTable")) //cancelling was unsuccesful
             {
-                MessageBox.Show("An error occurred when updating the test drive ");
+                MessageBox.Show("An error occurred when updating the test drive", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 
@@ -495,7 +495,7 @@ namespace Year_14_CA_SSD
                 string[] values = { customerId.ToString(), refundAmount.ToString(), "Refund", "Refund for a cancelled test drive", "False" };
                 if (!SQL_Operation.CreateEntry(values, "PaymentTable"))
                 {
-                    MessageBox.Show("An error occurred when creating a refund");
+                    MessageBox.Show("An error occurred when creating a refund", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return;
                 }
             }
@@ -503,7 +503,7 @@ namespace Year_14_CA_SSD
             {
                 if (!SQL_Operation.UpdateEntryVariable(paymentId, "PaymentId", "IsCancelled", "True", "PaymentTable"))
                 {
-                    MessageBox.Show("An error occured when updating the payment");
+                    MessageBox.Show("An error occured when updating the payment", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return;
                 }
             }
@@ -886,12 +886,12 @@ namespace Year_14_CA_SSD
             Reset_Labels();
             if(Searching_Group_ComboBox.Text == "")
             {
-                MessageBox.Show("Pick a searching group first");
+                MessageBox.Show("Pick a searching group first", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
             if(Search_ComboBox.Text == "")
             {
-                MessageBox.Show("Pick a filed to search first");
+                MessageBox.Show("Pick a field to search first", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
             Reset_Displayed_Indexes();
@@ -919,7 +919,7 @@ namespace Year_14_CA_SSD
                     }
                 default:
                     {
-                        MessageBox.Show("Error occurred when reading the searching group");
+                        MessageBox.Show("Error occurred when reading the searching group", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                         return;
                         break;
                     }
@@ -936,7 +936,7 @@ namespace Year_14_CA_SSD
                 int customerId = Convert.ToInt32(testDrive[Get_TestDrive_Column_Index("CustomerId")]);
                 string[] customer = Get_Customer_Values(customerId);
                 int filterIndex = Get_Customer_Column_Index(Search_ComboBox.Text);
-                if (customer[filterIndex].Contains(searchText))
+                if (customer[filterIndex].ToLower().Contains(searchText.ToLower()))
                 {
                     tempIndexes.Add(displayedIndexes[i]);
                 }
@@ -954,7 +954,7 @@ namespace Year_14_CA_SSD
                 int employeeId = Convert.ToInt32(testDrive[Get_TestDrive_Column_Index("EmployeeId")]);
                 string[] employee = Get_Customer_Values(employeeId);
                 int filterIndex = Get_Employee_Column_Index(Search_ComboBox.Text);
-                if (employee[filterIndex].Contains(searchText))
+                if (employee[filterIndex].ToLower().Contains(searchText.ToLower()))
                 {
                     tempIndexes.Add(displayedIndexes[i]);
                 }
@@ -975,7 +975,7 @@ namespace Year_14_CA_SSD
 
                 string[] car = Get_Car_Values(carId);
                 int filterIndex = Get_Car_Column_Index(Search_ComboBox.Text);
-                if (car[filterIndex].Contains(searchText))
+                if (car[filterIndex].ToLower().Contains(searchText.ToLower()))
                 {
                     tempIndexes.Add(displayedIndexes[i]);
                 }
@@ -998,28 +998,28 @@ namespace Year_14_CA_SSD
                 int filterIndex = Search_ComboBox.SelectedIndex;
                 if(filterIndex == 2) //test drive type
                 {
-                    if(testDriveTypes[testDriveType].Contains(searchText))
+                    if(testDriveTypes[testDriveType].ToLower().Contains(searchText.ToLower()))
                     {
                         tempIndexes.Add(displayedIndexes[i]);
                     }
                 }
                 else if(filterIndex == 1) //end time
                 {
-                    if(endDate.Contains(searchText))
+                    if(endDate.Contains(searchText.ToLower()))
                     {
                         tempIndexes.Add(displayedIndexes[i]);
                     }
                 }
                 else if(filterIndex == 0) //start time
                 {
-                    if(startDate.Contains(searchText))
+                    if(startDate.Contains(searchText.ToLower()))
                     {
                         tempIndexes.Add(displayedIndexes[i]);
                     }
                 }
                 else
                 {
-                    MessageBox.Show("An error occurred");
+                    MessageBox.Show("An error occurred when searching test drives", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return;
                 }
             }
@@ -1036,12 +1036,12 @@ namespace Year_14_CA_SSD
                 {
                     if (!SQL_Operation.DeleteEntry(testDriveId, "TestDriveId", "TestDriveTable"))
                     {
-                        MessageBox.Show("An error ocurred");
+                        MessageBox.Show("An error ocurred when deleting the test drive", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     }
                 }
                 else
                 {
-                    MessageBox.Show("Test Drive cannot be deleted, please cancel instead if applicable");
+                    MessageBox.Show("Test Drive cannot be deleted, please cancel instead if applicable", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 }
             }
         }

@@ -149,7 +149,7 @@ namespace Year_14_CA_SSD
 
         private void Forgotten_Password_Button_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("Please contact an admistrator to reset your password");
+            MessageBox.Show("Please contact an admistrator to reset your password","Notice",MessageBoxButtons.OK,MessageBoxIcon.Information);
         }
 
         private void LoginForm_Load(object sender, EventArgs e)

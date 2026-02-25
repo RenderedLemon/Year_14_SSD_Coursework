@@ -82,7 +82,7 @@ namespace Year_14_CA_SSD
                 }
                 catch (Exception e)
                 {
-                    MessageBox.Show("An error occured");
+                    MessageBox.Show("An error occured when loading payments", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
         }
@@ -110,7 +110,7 @@ namespace Year_14_CA_SSD
                 }
                 catch (SqlException e)
                 {
-                    MessageBox.Show("An error occured when loading the customers");
+                    MessageBox.Show("An error occured when loading the customers", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
         }
@@ -395,7 +395,7 @@ namespace Year_14_CA_SSD
             Reset_Labels();
             if (Filter_ComboBox.Text == "" || Filter_ComboBox.SelectedItem == null)
             {
-                MessageBox.Show("Please pick something to search by");
+                MessageBox.Show("Please pick something to search by", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
             Reset_Displayed_Indexes();
@@ -419,7 +419,7 @@ namespace Year_14_CA_SSD
                 string[] payment = payments[displayedIndexes[i]];
                 int customerId = Convert.ToInt32(payment[Get_Payment_Column_Index("CustomerId")]);
                 string customerName = Get_Customer_Name(customerId.ToString());
-                if (customerName.Contains(searchText))
+                if (customerName.ToLower().Contains(searchText.ToLower()))
                 {
                     tempIndexes.Add(displayedIndexes[i]);
                 }
@@ -434,7 +434,7 @@ namespace Year_14_CA_SSD
             {
                 string[] payment = payments[displayedIndexes[i]];
                 string value = payment[index];
-                if (value.Contains(searchText))
+                if (value.ToLower().Contains(searchText.ToLower()))
                 {
                     tempIndexes.Add(displayedIndexes[i]);
                 }
@@ -456,7 +456,7 @@ namespace Year_14_CA_SSD
             Reset_Labels();
             if (Payments_ListView.SelectedItems.Count != 1)
             {
-                MessageBox.Show("A payment needs to be selected");
+                MessageBox.Show("A payment needs to be selected", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
             try
@@ -465,25 +465,25 @@ namespace Year_14_CA_SSD
                 bool cancelled = Get_Payment_Cancelled(payment);
                 if (cancelled)
                 {
-                    MessageBox.Show("The selected payment has been cancelled and so cannot be paid");
+                    MessageBox.Show("The selected payment has been cancelled and so cannot be paid", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
                 }
                 bool paid = Get_Payment_Paid(payment);
                 if (paid)
                 {
-                    MessageBox.Show("The selected payment has already been paid");
+                    MessageBox.Show("The selected payment has already been paid", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
                 }
                 int id = Convert.ToInt32(payment[0]);
                 if (!SQL_Operation.UpdateEntryVariable(id, "PaymentId", "HasBeenPaid", "True", "PaymentTable")) //paying was succesful
                 {
-                    MessageBox.Show("An error occurred when updating the payment");
+                    MessageBox.Show("An error occurred when updating the payment", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
                 Refresh_Button.PerformClick();
             }
             catch
             {
-                MessageBox.Show("An error occurred when updating the payment ");
+                MessageBox.Show("An error occurred when updating the payment", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
         }
